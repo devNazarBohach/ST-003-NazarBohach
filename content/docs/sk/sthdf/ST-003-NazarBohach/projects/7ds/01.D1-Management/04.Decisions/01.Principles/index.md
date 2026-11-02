@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.Principles"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "How the HackLock team works: principles taken from KNIFE K000103 (Context Aware Approach, V-Model), K000101 (Cynefin) and K000106 (SSOT and TSSOT), applied to our project."
+description: "How the HackLock team works: principles taken from KNIFE K000103 (Context Aware Approach, V-Model), K000101 (Cynefin), K000106 (SSOT and TSSOT), K000031 (Document-as-Code) and 7Ds, applied to our project."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 15:30"
+modified: "2026-11-02 17:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -204,6 +204,42 @@ When the same thing has several names, or one name means different things, peopl
 AI does not check its input; it produces confident output from whatever it is given. With inconsistent sources it produces wrong answers faster.
 
 **For us:** we use AI for drafts of text and code, but only on top of our repository (the SSOT), and a person checks every result. Measurement conclusions and the reflection are written and understood by us.
+
+## P10 – Documentation lives with the code
+
+Inspired by KNIFE K000031 (Document-as-Code). Documentation is written in Markdown, stored in Git next to the code and changed in the same commits. A document outside the repository (a chat message, a local file, a slide) is only a draft.
+
+**For us:** a change in the firmware, wiring or measurement method is not done until the README or the 7Ds page that describes it is updated in the same commit.
+
+## P11 – Small steps, visible every week
+
+"A drop wears through stone — not by force, but by consistency." Progress comes from regular small steps, not from one big push before the deadline.
+
+**For us:** every team member pushes at least one meaningful commit per week, and each week ends with a short note on what was done and what comes next.
+
+## P12 – Simple before clever
+
+The fewer moving parts, the fewer things fail. We choose the simplest solution that still shows the idea.
+
+**For us:** one servo opens a lid instead of a motorised bolt; one serial link instead of Wi-Fi or an app; a 4-digit PIN instead of a long password. Complexity is added only when the simple version works and the goal requires more.
+
+## P13 – Show it, measure it, fix it
+
+A security claim counts only if it is demonstrated and measured, not just explained. The project tells one story in three steps: the leak is visible, the leak is measured, the fix makes it disappear.
+
+**For us:** both firmware variants run on the same hardware with the same measurement script, so the only difference in the results is the PIN check itself.
+
+## P14 – Anyone can rebuild it
+
+A teaching aid is only useful if others can repeat it. The repository must be enough to rebuild the kit without asking us.
+
+**For us:** wiring, parts list, firmware, measurement script and step-by-step instructions are in the team repository. Before the final presentation, someone outside the team tries to rebuild it and we fix what was unclear.
+
+## P15 – Learn during the project, not only at the end
+
+Inspired by the 7Ds discipline D7 – Lessons Learned. What worked, what failed and what we would do differently is written down as it happens, while we still remember why.
+
+**For us:** problems and their solutions go into [D7 – Lessons Learned](../../../07.D7-LessonLearned/index.md) (BestPractice, BadPractice, TroubleShooting) during the semester, so the final Reflexia is built from real notes, not from memory.
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)
