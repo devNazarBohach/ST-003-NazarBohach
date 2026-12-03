@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "02.Plans Milestones"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "HackLock milestones M1-M11 with dates, status and evidence (commits)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, plan, milestones, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,24 @@ fm_reserved2: ""
 
 # Plans & Milestones
 
-Sekcia **Plans & Milestones** – vyplňte obsah podľa potreby.
+Status as of 3 Dec 2026. Evidence for each finished milestone is a commit in the team repository [shot0071/brake-password](https://github.com/shot0071/brake-password/commits/main).
 
----
+| # | Milestone | Target | Status | Evidence |
+|---|---|---|---|---|
+| M1 | Topic, team and scope agreed | 28 Sep | ✅ done | team repo created; `docs/scope.md` |
+| M2 | First firmware in Wokwi (learning + hardened in one sketch) | 19 Oct | ✅ done | commit `d7eb069` |
+| M3 | Project README, scope, principles and rules | 26 Oct | ✅ done | team README; [Principles](../04.Decisions/01.Principles/index.md), [Rules](../04.Decisions/02.Rules/index.md) |
+| M4 | Emulator, attack tool, first measurements and plot | 2 Nov | ✅ done | commits `a5eb910`, `ab8a8c3` |
+| M5 | Repository cleanup: `.gitignore`, licences, README fixes, dated measurement folder, merge of the template branch | end of Nov → mid Dec | ⏳ open (late) | SSOT re-check of 3 Dec in [Rules](../04.Decisions/02.Rules/index.md) |
+| M6 | Hardware assembled, firmware flashed on the real ESP32 | early Dec | ✅ done 16 Nov (breadboard) | team repo `8800e2a`, `7f00f63`; breadboard photo on `feature/template` (`242527e`) |
+| M7 | Measurement on the real board (both variants) | early Dec | ✅ done 16 Nov | team repo `7f00f63`, [`measurements/RESULTS.md`](https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md); metadata per R2 still incomplete |
+| M7b | Live demo without re-flashing: runtime mode switch, enrollment, `PROBE`, presentation dashboard | early Dec | ✅ done 3 Dec | team repo `461b130`, `d413d17`, `1b7048e` |
+| M8 | Enclosure made in FabLab | mid Dec | ⏳ open – OpenSCAD enclosure and part models on `feature/template` (`c852218`, 2 Dec); print status to confirm | `hardware/enclosure/` |
+| M9 | Pitch (5–7 min) | date set by the teacher | ⏳ open | [Pitch](../../../../students/pitch-presentation/index.md) |
+| M10 | Rebuild test by someone outside the team | before the final presentation | ⏳ open | notes in [D6](../../06.D6-Verification-Testing/index.md) |
+| M12 | EA model of HackLock in the class model repository (own package, two versions, LemonTree diff) | early Dec | ⏳ prepared 3 Dec, waiting for push + PR | branch `ST003-hacklock-timing`, [Systems thinking](../../03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md) |
+| M11 | Final presentation (10–12 min), KNIFE, Reflexia | Dec / Jan (date set by the teacher) | ⏳ open | [Final presentation](../../../../students/final-presentation/index.md) |
+
+Presentation dates are not fixed yet; the class notebook says they will be announced later.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

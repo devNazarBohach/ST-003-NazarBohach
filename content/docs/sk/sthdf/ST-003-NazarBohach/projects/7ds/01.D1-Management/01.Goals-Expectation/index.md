@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "01.Goals Expectation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "HackLock goal (show, measure, fix a timing leak), success criteria S1-S4, stretch goal and my personal goals."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, goals, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,40 @@ fm_reserved2: ""
 
 # Goals & Expectations
 
-Sekcia **Goals & Expectations** – vyplňte obsah podľa potreby.
+## Project goal
 
----
+Build **HackLock**, an educational ESP32 keypad lock that tells one story in three steps:
+
+1. **Show** a timing side-channel leak in the learning firmware (early-exit PIN check).
+2. **Measure** it with a laptop tool and recover the PIN much faster than brute force.
+3. **Fix** it with the hardened firmware (constant-time check, fixed response time) and show that the same tool now fails.
+
+The project is a teaching aid, not a security product (see [D3 – Analysis](../../03.D3-Analysis/index.md)).
+
+## Success criteria
+
+The single source of the success criteria is the team repository [`docs/scope.md`](https://github.com/shot0071/brake-password/blob/main/docs/scope.md). In short:
+
+| # | Criterion | How we check it (see [Measures](../04.Decisions/05.Measures/index.md)) |
+|---|---|---|
+| S1 | The leak is measurable and repeatable on the learning firmware | response time grows with each correct leading digit |
+| S2 | The tool recovers a 4-digit PIN far faster than brute force | number of attempts vs. 10 000 |
+| S3 | On the hardened firmware the leak is gone and the tool fails | response time does not depend on the prefix |
+| S4 | Someone outside the team can rebuild the kit from the repository | rebuild test before the final presentation |
+
+## Stretch goal (grade A)
+
+A small model that tells human PIN entry from automated probing (timing between attempts) and reacts to it. Only if S1–S4 are done first (principle P12, simple before clever).
+
+## My personal goals
+
+- Turn a side-channel concept I know from theory into a working physical demo.
+- Practise structured work (7Ds, V-model, SSOT) instead of "coding until it works".
+- Write a KNIFE article that a classmate can follow without asking me.
+
+## Expectations from the team
+
+- Everyone pushes at least one meaningful commit per week (P11).
+- Decisions are written down in the repository, not only said in a call (P1).
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "07.Publishing"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Where each HackLock output is published."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, publishing, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,14 @@ fm_reserved2: ""
 
 # Publishing
 
-Sekcia **Publishing** – vyplňte obsah podľa potreby.
+Where each output is published, so nobody has to search for it (one place per output, R1).
 
----
+| Output | Published at |
+|---|---|
+| Code, wiring, measurements, team list | team repository [shot0071/brake-password](https://github.com/shot0071/brake-password) (to be renamed `PRJ-711-HackLock`) |
+| Simulation | [Wokwi project](https://wokwi.com/projects/476424977323738113) (a copy of the sketch from the repository, never edited only in Wokwi) |
+| My deliverables, 7Ds, KNIFE | this repository [devNazarBohach/ST-003-NazarBohach](https://github.com/devNazarBohach/ST-003-NazarBohach) |
+| Class dashboard | [sthdf-2026.systemthinking.sk](https://sthdf-2026.systemthinking.sk/) (transfer done by the teacher) |
+| Presentation slides, demo video | linked from [Pitch](../../../../students/pitch-presentation/index.md) and [Final presentation](../../../../students/final-presentation/index.md) once recorded |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "03.SWOT"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "SWOT analysis of the HackLock project."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, swot, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,14 @@ fm_reserved2: ""
 
 # SWOT
 
-Sekcia **SWOT** – vyplňte obsah podľa potreby.
+| | Helpful | Harmful |
+|---|---|---|
+| **Internal** | **Strengths**<br/>• Firmware, emulator and attack tool work end-to-end, on the emulator **and on the real ESP32** (PIN recovered in 601 attempts)<br/>• Live demo without re-flashing (runtime switch, offline dashboard)<br/>• Security background in the team (side channels)<br/>• Cheap, common parts<br/>• One clear story: show → measure → fix | **Weaknesses**<br/>• Work is split over two branches: firmware and tools on `main`, course template, EA diagrams, enclosure and 3D viewer on `feature/template` – not merged yet<br/>• Board measurement not yet stored with full metadata (R2)<br/>• Enclosure designed (OpenSCAD) but not printed yet<br/>• Documentation was spread over several places (fixed by the SSOT rules) |
+| **External** | **Opportunities**<br/>• Reusable teaching kit for other courses (security, embedded)<br/>• KNIFE article can be reused by future students<br/>• Stretch goal: attack detection with a small ML model | **Threats**<br/>• ~~Parts arrive late~~ (arrived)<br/>• Physical side effects (servo) disturb timing – handled with `PROBE`<br/>• Presentation dates not fixed yet<br/>• Exam period in December–January reduces available time |
 
----
+## What we do with it
+
+- **Use strengths against threats:** the emulator and the recorded run let us present the full story even if the board fails in the classroom.
+- **Fix weaknesses:** Git workflow with PRs and weekly commits from each member (R5, P11); measurement runs on the real board get their own dated folders (R2).
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)

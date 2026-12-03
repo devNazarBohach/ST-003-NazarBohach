@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "06.Reportings"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Weekly status notes of HackLock (done / next / blockers)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, reporting, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,31 @@ fm_reserved2: ""
 
 # Reportings
 
-Sekcia **Reportings** – vyplňte obsah podľa potreby.
+Short weekly status notes (principle P11). Newest first. Each note: done / next / blockers.
 
----
+### Week of 30 Nov – 6 Dec 2026
+- **Done:** enrollment, `PROBE` and the presentation dashboard; EA model of HackLock (causal loops, before/after) prepared for the class model repository; all 7Ds pages and the KNIFE updated with the board results.
+- **Next:** push the EA branch and open the PR; repository cleanup (M5); enclosure files into `hardware/`.
+- **Blockers:** documentation & 7Ds role still not written in the team README.
+
+### Week of 23–29 Nov 2026
+- **Done:** variant switch at runtime (no re-flash); Principles P16–P19, Rules R5–R6, SSOT re-check (drafts).
+- **Next:** live demo tooling, model in EA.
+
+### Week of 16–22 Nov 2026
+- **Done:** board assembled on a breadboard; first measurement on the real ESP32 – PIN `1379` recovered in 601 attempts, hardened variant flat; live demo tool and keypad monitor.
+- **Next:** demo without re-flashing.
+
+### Week of 2–8 Nov 2026
+- **Done:** emulator, attack tool, plot; first full show → measure → fix run on the emulator.
+- **Next:** clean up measurements, start hardware.
+
+### Week of 26 Oct – 1 Nov 2026
+- **Done:** Principles and Rules, SSOT check of the team repository.
+- **Next:** emulator and measurement tooling.
+
+### Week of 19–25 Oct 2026
+- **Done:** first Wokwi sketch, README and scope.
+- **Next:** principles, analysis.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "04.Risks"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "HackLock risk register R-1 to R-8 with likelihood, impact, mitigation and owner role."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, risks, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,18 @@ fm_reserved2: ""
 
 # Risks
 
-Sekcia **Risks** – vyplňte obsah podľa potreby.
+Updated 3 Dec 2026. The main risks are first listed in the team repository [`docs/scope.md`](https://github.com/shot0071/brake-password/blob/main/docs/scope.md); this register adds likelihood, impact and the owner role. Owners are roles; who holds each role is in the team README (R1).
 
----
+| # | Risk | Likelihood | Impact | Mitigation | Owner role |
+|---|---|---|---|---|---|
+| R-1 | Parts arrive late or are faulty | ~~medium~~ closed | high | parts arrived; board works since 16 Nov | fabrication & enclosure |
+| R-2 | Timing difference disappears in USB serial noise on the real board | ~~medium~~ low | high | `LEAK_US` amplification; median over many samples; probe–sense–respond cycles (P5). On the board each correct digit stood out by 1.1–1.9 ms (16 Nov) | firmware & security |
+| R-3 | Servo causes brown-out resets of the ESP32 | medium | medium | separate 5 V supply with shared GND (see team repo `docs/WIRING.md`) | fabrication & enclosure |
+| R-4 | Uneven work in the team, one person carries the project | medium | high | issues with owners, PR reviews, at least one commit per week per member (P11, R5) | documentation & 7Ds |
+| R-5 | Docs and code drift apart (wrong pins, prices, names) | high | medium | SSOT register R1, glossary R3, Definition of Done R6 | everyone |
+| R-6 | Live demo fails in the classroom | low | high | offline dashboard (no Wi-Fi needed), runtime switch (no re-flash), emulator and a recorded video as backup | firmware & security |
+| R-9 | Physical side effects (servo, LEDs) distort the timing | ~~medium~~ low | medium | measure with `PROBE` (no actuation); actuation only on `TRY` (since 3 Dec) | firmware & security |
+| R-7 | Not enough time before presentations (exam period) | medium | medium | roadmap with weekly scope; stretch goal only after S1–S4 | documentation & 7Ds |
+| R-8 | Project is misread as an attack tool | low | medium | clear scope: only our own device, teaching purpose | everyone |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)

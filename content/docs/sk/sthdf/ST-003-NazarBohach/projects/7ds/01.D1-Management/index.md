@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "01.D1 Management"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "D1 Management of HackLock: goals, plans, strategy, decisions, evidence, reporting, publishing."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, management, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -133,9 +133,21 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-003-NazarBohach -->
 
-# D2 – Motivation
+# D1 – Management
 
-Stakeholderi, dôvody a dopady.
+How the HackLock project (`PRJ_711_ST003_ST005_ST028`) is steered: what we want, how we plan it, what we decided and how we show the work.
 
----
+| Area | What is there |
+|---|---|
+| [Goals & Expectations](./01.Goals-Expectation/index.md) | project goal, success criteria, my personal goals |
+| [Plans & Milestones](./02.Plans-Milestones/index.md) | milestones with dates and status |
+| [Strategy](./02.Strategy/index.md) | simulator first, show–measure–fix; which KNIFE articles we use |
+| [Plans & Roadmaps](./03.Plans-Roadmaps/index.md) | week-by-week roadmap to the final presentation |
+| [Decisions](./04.Decisions/index.md) | principles, rules, SWOT, risks, measures |
+| [Work Activities & Evidence](./05.WorkActivitiesEvidence/index.md) | what I did, with commits as evidence |
+| [Reportings](./06.Reportings/index.md) | short weekly status notes |
+| [Publishing](./07.Publishing/index.md) | where each output is published |
+
+Project artifacts (code, wiring, measurements) live in the team repository [shot0071/brake-password](https://github.com/shot0071/brake-password) (single source of truth, see [Rules](./04.Decisions/02.Rules/index.md), R1). These pages link to them and do not copy them.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)

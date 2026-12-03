@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "03.Plans Roadmaps"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Week-by-week roadmap of HackLock to the final presentation, by role."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, roadmap, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,16 @@ fm_reserved2: ""
 
 # Plans & Roadmaps
 
-Sekcia **Plans & Roadmaps** – vyplňte obsah podľa potreby.
+Week-by-week plan to the end of the semester, updated 3 Dec 2026 (finished weeks are struck through). Each week ends with a short note in [Reportings](../06.Reportings/index.md) (principle P11).
 
----
+| Week | Focus | Firmware & security | Fabrication & enclosure | Documentation & 7Ds |
+|---|---|---|---|---|
+| ~~16 Nov~~ | ~~Real hardware~~ | ✅ both variants on the ESP32, board measurement | ✅ breadboard assembly | — |
+| ~~30 Nov – 6 Dec~~ | Live demo, model | ✅ runtime switch, enrollment, dashboard; EA model + LemonTree diff (push + PR) | enclosure files into `hardware/` | 7Ds pages, KNIFE |
+| 7–13 Dec | Clean repository, close the SSOT findings | `.gitignore`, remove `__pycache__`, dated measurement folder with metadata, tags | print the enclosure, one budget figure | merge the template branch, rename the repo to `PRJ-711-HackLock`, team table with Viktor |
+| 14–20 Dec | Verify and present | hardened `recover` on the board (T7), rebuild test fixes | photos and short video for the docs | rebuild test, D6 report, pitch slides |
+| Jan | Finish | stretch goal only if S1–S4 are done | — | final presentation, Reflexia |
+
+Order of work follows the V-model in [Principles](../04.Decisions/01.Principles/index.md), P3: every step on the left side has its check on the right side.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

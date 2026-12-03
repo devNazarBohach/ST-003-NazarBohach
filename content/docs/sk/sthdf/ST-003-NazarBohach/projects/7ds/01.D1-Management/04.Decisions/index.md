@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "04.Decisions"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Overview of HackLock decisions: principles, rules, SWOT, risks, measures and key decisions log."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, decisions, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,26 @@ fm_reserved2: ""
 
 # Decisions
 
-Princípy, pravidlá, SWOT, riziká a opatrenia.
+| Page | Content |
+|---|---|
+| [Principles](./01.Principles/index.md) | P1–P19: how the team works, each taken from a KNIFE article |
+| [Rules](./02.Rules/index.md) | R1–R6: SSOT register, trusted measurements, glossary, change rules, Git workflow, Definition of Done |
+| [SWOT](./03.SWOT/index.md) | strengths, weaknesses, opportunities, threats |
+| [Risks](./04.Risks/index.md) | risk register with mitigation and owner role |
+| [Measures](./05.Measures/index.md) | how we measure success and progress |
 
----
+## Key decisions so far
+
+| Date | Decision | Why | Where |
+|---|---|---|---|
+| Sep 2026 | Topic HackLock: timing side channel on our own lock | cheap parts, clear demo, fits my security background | [D3](../../03.D3-Analysis/index.md) |
+| Oct 2026 | ESP32 + Arduino framework | runs in Wokwi, 1 µs `micros()`, team knows it | [D3](../../03.D3-Analysis/index.md) |
+| Oct 2026 | One sketch with a `VULNERABLE` switch instead of two separate firmwares | the only difference between variants is the PIN check | team repo `firmware/hacklock/hacklock.ino` |
+| Oct 2026 | Artificial delay `LEAK_US` per correct digit | the natural leak (µs) is below the noise of the USB serial link | [Rules](./02.Rules/index.md), R3 |
+| Nov 2026 | Emulator over TCP with the same `TRY` protocol | develop the attack tool before the parts arrive | team repo `tools/emulator/` |
+| 23 Nov 2026 | Variant becomes a runtime switch (`A`/`B`, `MODE VULN`/`MODE SAFE`) instead of a compile-time `#define` | live demo of leak and fix on one board, no re-flash in front of the audience | team repo `461b130` |
+| 3 Dec 2026 | Measure-only `PROBE` command; servo and LEDs only on `TRY` | the servo move added ~30 ms to a full match and disturbed the timing (prefix 4 in `RESULTS.md`) | team repo `1b7048e` |
+| 3 Dec 2026 | Enrollment: the audience sets its own code (kept only in RAM) | proves the attack does not rely on a known default PIN | team repo `d413d17` |
+| 3 Dec 2026 | Model the leak in the class EA model (own package, v1 before / v2 after, LemonTree diff) | course tools and KNIFE K000002 / K000110; the model is the source for our diagrams (SSOT) | [Systems thinking](../../03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md) |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)
