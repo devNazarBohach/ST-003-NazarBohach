@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.Principles"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "How the HackLock team works: principles taken from KNIFE K000103 (Context Aware Approach, V-Model), K000101 (Cynefin), K000106 (SSOT and TSSOT), K000031 (Document-as-Code) and 7Ds, applied to our project."
+description: "How the HackLock team works: principles P1-P19 taken from KNIFE K000101, K000103, K000104, K000106, K000107, K000108, K000109, K000110, K000002, K000031 and 7Ds, applied to our project."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-02 17:00"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -201,7 +201,7 @@ When the same thing has several names, or one name means different things, peopl
 
 ## P9 – AI amplifies what it gets
 
-AI does not check its input; it produces confident output from whatever it is given. With inconsistent sources it produces wrong answers faster.
+From KNIFE [K000107 – Taxonomy and Ontology](https://knifes.systemthinking.sk/en/knifes/K000107_TaxonomyAndOntology/) and [K000104 – KERNARO in SDLC](https://knifes.systemthinking.sk/en/knifes/K000104-SPARX_AI_KERNARO_IN_SDLC/): AI is a catalyst, not a shortcut. AI does not check its input; it produces confident output from whatever it is given. With inconsistent sources it produces wrong answers faster.
 
 **For us:** we use AI for drafts of text and code, but only on top of our repository (the SSOT), and a person checks every result. Measurement conclusions and the reflection are written and understood by us.
 
@@ -240,6 +240,39 @@ A teaching aid is only useful if others can repeat it. The repository must be en
 Inspired by the 7Ds discipline D7 – Lessons Learned. What worked, what failed and what we would do differently is written down as it happens, while we still remember why.
 
 **For us:** problems and their solutions go into [D7 – Lessons Learned](../../../07.D7-LessonLearned/index.md) (BestPractice, BadPractice, TroubleShooting) during the semester, so the final Reflexia is built from real notes, not from memory.
+
+## P16 – Every change can be traced and undone
+
+From KNIFE [K000110 – Time Travel in SDLC](https://knifes.systemthinking.sk/en/knifes/K000110-Time-Travel-SDLC/) and [K000002 – Git workflow for EA models](https://knifes.systemthinking.sk/en/knifes/K000002-git-workflow-for-ea-models/). Version control is time travel: we can see who changed what, when and why, compare any two versions, work in parallel without breaking the shared result, and go back.
+
+**For us:** in the team repository every change goes Branch → Commit → Push → Pull Request → Merge, and a teammate reviews it. A commit message says what changed and why. Firmware variants and measurement runs get git tags, so every result points to exact code. The Enterprise Architect model follows the same flow in the class model repository: own branch `ST003-hacklock-timing`, only our package, Pull Request; the vulnerable and the fixed design are two commits that LemonTree compares ([PIN check before/after](../../../04.D4-Design/01.PinCheck-BeforeAfter/index.md)). The concrete rules are in [Rules](../02.Rules/index.md), R5.
+
+## P17 – Asset, perspective, view
+
+From KNIFE [K000107 – Taxonomy and Ontology in SDLC](https://knifes.systemthinking.sk/en/knifes/K000107_TaxonomyAndOntology/) (APV). Before we write a document or draw a diagram, we answer three questions: what asset we describe, from whose perspective, and what view that stakeholder needs. The glossary (P8) is our taxonomy; APV adds who sees what.
+
+**For us:**
+
+| Stakeholder | Asset they care about | View they need |
+|---|---|---|
+| Teacher | the whole project | Project Summary, 7Ds, final presentation |
+| Classmates | the attack and the fix | live demo and the response-time plot |
+| Future students | the kit | rebuild guide, wiring, parts list |
+| Team | firmware, tools, enclosure | code, measurement data, issues |
+
+The full analysis is in [D2 – Stakeholder Analysis](../../../02.D2-Motivation/01.StakeholderAnalysis/index.md).
+
+## P18 – Shorten the waiting, not only the work
+
+From KNIFE [K000108 – Quick Response Manufacturing](https://knifes.systemthinking.sk/en/knifes/K000108-QRM/). Lead time is the wall-clock time from an idea to a verified result; most of it is waiting, queues and handoffs, not work.
+
+**For us:** we do not wait for the parts: firmware and tools are developed on the emulator and in Wokwi first. Pull Requests are small and reviewed within two days. We watch one number: how long an issue takes from opened to merged ([Measures](../05.Measures/index.md)).
+
+## P19 – Roles by skills, not by names
+
+From KNIFE [K000109 – ESCO, SFIA and CAA](https://knifes.systemthinking.sk/en/knifes/K000109-ESCO-SFIA-CAA/). A role is a set of skills and responsibilities, described in a shared vocabulary; a person can hold it, hand it over or share it.
+
+**For us:** our three roles are described by the skills they need: firmware & security (embedded programming, security testing), fabrication & enclosure (hardware assembly, 3D printing / laser cutting), documentation & 7Ds (technical writing, modelling, coordination). Who holds which role is written only in the team README (P6).
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)

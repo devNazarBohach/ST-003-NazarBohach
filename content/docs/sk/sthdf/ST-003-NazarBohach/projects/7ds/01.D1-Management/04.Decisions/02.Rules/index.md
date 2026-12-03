@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "02.Rules"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "Concrete HackLock team rules from KNIFE K000106: where each artifact lives (SSOT register), when a measurement counts (TSSOT), the shared glossary, change rules, and the SSOT check of 26 Oct 2026."
+description: "Concrete HackLock team rules: SSOT register, trusted measurements (TSSOT), glossary, change rules, Git workflow, Definition of Done, SSOT checks of 26 Oct and 23 Nov 2026."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -58,7 +58,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: [7ds, knife, rules, ssot, hacklock]
+tags: [7ds, knife, rules, ssot, git, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -73,7 +73,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 15:30"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -148,9 +148,11 @@ The six SSOT questions (owner, master, how it is fed, how it is verified, who us
 | Item | Master: the only place it is edited | Owner | Verified by | Used by | On change |
 |---|---|---|---|---|---|
 | Scope and success criteria | team repo `docs/scope.md` | documentation & 7Ds | team review | Project Summary, presentations | edit there; other documents only link |
-| Firmware: learning and hardened | team repo (today `tools/emulator/hacklock.ino`, later `firmware/`) | firmware & security | run in Wokwi, then on the board | Wokwi project, measurements | commit to the repo first, then copy into Wokwi |
+| Firmware: learning and hardened | team repo `firmware/hacklock/hacklock.ino` (one sketch; variant switched at runtime since 23 Nov) | firmware & security | run in Wokwi, then on the board | Wokwi project, measurements | commit to the repo first, then copy into Wokwi |
 | Wokwi project | not a master: a copy of the sketch from the repo | firmware & security | sketch in Wokwi matches the repo | demo, teammates without hardware | never edited only in Wokwi |
-| Wiring, parts list, prices | team repo README → Hardware (later `hardware/`) | fabrication & enclosure | parts actually bought | scope, presentations | other documents link; prices are not repeated |
+| Diagrams of the system (causal loops, PIN check before/after) | class EA model repository, branch `ST003-hacklock-timing`, package `ST-003-NazarBohach` | firmware & security | opened in Enterprise Architect; versions compared in LemonTree | 7Ds pages D3, D4, slides | change the model, then re-export the images; never edit the PNG |
+| Wiring and pinout | team repo `docs/WIRING.md` | fabrication & enclosure | the board works with this wiring | firmware pin constants, README | change the pinout here and in the sketch in the same commit |
+| Parts list and prices | team repo README → Hardware (later `hardware/`) | fabrication & enclosure | parts actually bought | scope, presentations | other documents link; prices are not repeated |
 | Measurements: raw data, scripts, plots | team repo `measurements/` | firmware & security | the plot regenerates from the raw data (R2) | report, presentations | a new run gets a new dated folder; old runs stay |
 | Team members, roles, PRJ number | team repo README → Team | documentation & 7Ds | confirmed by the teacher | Project Summary, About Me | edit there; other documents link |
 | Glossary | this page, R3 | documentation & 7Ds | team review | code, README, docs, slides | change here first, then rename in code and docs |
@@ -173,8 +175,10 @@ A result is used in docs or presentations only if its dated folder in `measureme
 | Use this term | Instead of | Meaning |
 |---|---|---|
 | HackLock | brake-password | the project and the team repository (rename pending) |
-| learning firmware | weak, vulnerable, leaky, unsafe | build with `VULNERABLE 1`: early exit at the first wrong digit plus an artificial delay per correct digit |
-| hardened firmware | fixed, safe, secure | build with `VULNERABLE 0`: constant-time comparison plus a fixed total response duration |
+| learning firmware | weak, vulnerable, leaky, unsafe | variant with `vulnerable = true` (keypad `A`, serial `MODE VULN`; the board boots in it): early exit at the first wrong digit plus an artificial delay per correct digit |
+| hardened firmware | fixed, safe, secure | variant with `vulnerable = false` (keypad `B`, serial `MODE SAFE`): constant-time comparison plus a fixed total response duration |
+| `PROBE` | measure, test | serial command that checks a PIN and reports its time **without** moving the servo or lighting the LEDs; used for all measurements |
+| enrollment | new PIN, reset | keypad `C`: set a new code that lives only in RAM; serial `RESET` restores the default `1379` |
 | attempt | try, guess | one PIN entry: digits ending with `#` on the keypad, or one serial line `TRY 1234` |
 | response time | delay, timing | time measured **on the laptop** from sending a `TRY` line to receiving `OK` or `NO`; this is what the attack sees |
 | check time | – | time measured **on the ESP32** with `micros()` around the PIN check; for debugging only, the attack never sees it |
@@ -188,6 +192,28 @@ A result is used in docs or presentations only if its dated folder in `measureme
 - If a change makes another document wrong (a new pin, a new price, a renamed term), that document is fixed or flagged in the same commit.
 - A firmware variant used for a measurement or a demo gets a git tag, for example `learning-v1` or `hardened-v1`, so results point to exact code.
 
+## R5 – Git workflow
+
+From KNIFE K000110 and K000002 (Principles, P16).
+
+- `main` in the team repository is always working. Every change is made on a branch (`feat/…`, `fix/…`, `docs/…`, `data/…`) and merged through a Pull Request.
+- Every Pull Request is reviewed by one other team member before the merge. Small PRs: one topic, reviewed within two days (P18).
+- Commit messages follow Conventional Commits: `type(scope): what changed`, where type is `feat`, `fix`, `docs`, `data`, `refactor` or `chore`. The body says why, and names the KNIFE or rule it applies, e.g. `Refs: K000106 (R2)`.
+- One logical change per commit. No "update", "fix stuff" or repeated identical messages.
+- Generated files are never committed (`__pycache__/`, `*.pyc`, build output, editor files); `.gitignore` keeps them out.
+- Firmware variants used for a measurement or a demo get tags (`learning-v1`, `hardened-v1`), see R4.
+- Pushed history is not rewritten (no force-push on `main`).
+
+## R6 – Definition of Done
+
+A task is done only when all of these are true:
+
+1. The code or document is merged to `main` through a reviewed Pull Request (R5).
+2. Every document that the change makes wrong is updated in the same PR (R4, P10).
+3. If the change affects timing: a new dated measurement run with full metadata exists (R2).
+4. Terms follow the glossary (R3).
+5. The weekly note in [Reportings](../../06.Reportings/index.md) mentions it.
+
 ## SSOT check – 26 Oct 2026
 
 Comparison of the team repository with the rules above. Maturity on the K000106 scale (0–4): **level 2 – one source designated, other copies still exist**. Target for November: level 3 for firmware, parts list and team list; level 4 (trusted) for measurements.
@@ -200,6 +226,53 @@ Comparison of the team repository with the rules above. Maturity on the K000106 
 | 4 | The README talks about a leak of a few microseconds but does not say that the learning firmware amplifies it to milliseconds with `LEAK_US`. | Explain the amplification and why it is needed over a serial link. | firmware & security |
 | 5 | The same things have several names (see R3). | Use the glossary terms in code and docs. | everyone |
 | 6 | The documentation & 7Ds role and the PRJ number are not filled in. | Assign the role; confirm the PRJ number and team with the teacher. | team |
+
+## SSOT re-check – 23 Nov 2026
+
+Second comparison of the team repository with R1–R6. Maturity on the K000106 scale (0–4): **still level 2**; firmware is at level 3 (one sketch, one place), measurements are not yet at level 4.
+
+### Findings of 26 Oct
+
+| # | Status | Note |
+|---|---|---|
+| 1 | open | Budget still appears with different values: README total ~€25–30, `docs/scope.md` ~€15–20, prices also in `docs/WIRING.md`. |
+| 2 | ✅ closed | The sketch now has a green "granted" LED (GPIO 19). |
+| 3 | partly closed | `tools/emulator/emulator.py` now exists; the README still points to a non-existing `tools/emulator/README.md` and shows a layout with `firmware/learning/` and `firmware/hardened/`. |
+| 4 | open | The README still does not explain the `LEAK_US` amplification. |
+| 5 | open | Glossary terms not yet used everywhere (e.g. "vulnerable" in file names). |
+| 6 | ✅ closed | PRJ ID confirmed in the class evidence table: `PRJ_711_ST003_ST005_ST028` (ST003 Nazar Bohach, ST005 Viktor Hutsuliak, ST028 Mykola Malesh). |
+
+### New findings
+
+| # | Finding | Fix | Owner role |
+|---|---|---|---|
+| 7 | `__pycache__/*.pyc` files are committed and change with every run. | Add `.gitignore`; `git rm -r --cached` the folders (R5). | firmware & security |
+| 8 | Measurements are overwritten in place, without metadata (script commit, firmware variant, `LEAK_US`, setup, samples). | Move the run to `measurements/2026-11-07-emulator/` with a `README.md` (R2). | firmware & security |
+| 9 | The README promises MIT and CC-BY licences, but there are no licence files. | Add `LICENSE` and `LICENSE-DOCS`. | documentation & 7Ds |
+| 10 | The branch `feature/template` (course template, diagrams) is not merged; it uses the placeholder `PRJ-000-HackLock`. | Rebase on `main`, rename the folder to `PRJ-711-HackLock`, merge through a PR. | documentation & 7Ds |
+| 11 | The team table lists two members; Viktor Hutsuliak (ST005) is missing. | Add him and the PRJ ID to the README. | documentation & 7Ds |
+| 12 | Repository name `brake-password` does not follow the course naming `PRJ-YYY-Name`. | Rename to `PRJ-711-HackLock` (owner of the repository). | team |
+| 13 | No firmware tags yet (R4). | Tag `learning-v1` / `hardened-v1` on the commit used for measurements. | firmware & security |
+
+## SSOT re-check – 3 Dec 2026
+
+Third comparison, after the board measurement (16 Nov) and the runtime switch (23 Nov). Maturity: **level 2–3**. Firmware and diagrams have one source each (sketch, EA model); measurements are on the board now but still not trusted (level 4) because the metadata is missing.
+
+| # | Status | Note |
+|---|---|---|
+| 1 | open | Budget: README ~€25–30, `docs/scope.md` ~€15–20, prices also in `docs/WIRING.md`. |
+| 3 | open | README still shows `firmware/learning/` + `firmware/hardened/` and `tools/emulator/README.md`, which do not exist. |
+| 4 | open | README still does not explain the `LEAK_US` amplification. |
+| 7 | open | `__pycache__/*.pyc` still committed. |
+| 8 | open, worse | The board run (16 Nov) is again stored in `measurements/` root next to the emulator files, without the script commit and firmware commit (R2). |
+| 9 | open on `main` | no licence files on `main`; `LICENSE` and `LICENSE-DOCS` exist on `feature/template`. |
+| 10 | partly closed | `feature/template` already uses `PRJ-711-HackLock` (renamed 31 Oct, `04ff72a`) and keeps up with `main` (merged 2 Dec). It holds the team 7Ds and SDLC pages, EA diagrams (31 Oct, `ffb4f45`), the breadboard photo and board plot (16 Nov, `242527e`), OpenSCAD enclosure and part models (`c852218`) and the 3D web viewer (2 Dec). Still not merged into `main`. |
+| 11–12 | open | Viktor (ST005) not in the README team table on `main`; repository not renamed. |
+| 13 | open | no tags; since 23 Nov the variant is a runtime switch, so a tag per measurement commit (e.g. `board-run-2026-11-16` on `7f00f63`) is enough. |
+| 14 | new | README Quick start says “set `#define VULNERABLE 1`” – out of date since `461b130` (runtime switch). |
+| 15 | new | `measurements/RESULTS.md` describes the setup with `#define VULNERABLE` – correct for that run, but it does not name the firmware commit, so a reader cannot tell. |
+| 16 | new | Two long-lived branches: `main` shows only firmware and tools; most of the documentation, diagrams, enclosure and the 3D viewer live only on `feature/template` (18 commits). A reader of `main` does not see half of the team's work. Fix: merge `feature/template` through a PR. |
+| 17 | new | Two sources for design diagrams: the team's EA images on `feature/template` (`sdlc/03-Design/img/`, source model not stated) and our package in the class EA model (`ST003-hacklock-timing`). Fix: agree on one model – ideally the team diagrams move into the class model package too – and state its location next to every exported image (R1). |
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)
