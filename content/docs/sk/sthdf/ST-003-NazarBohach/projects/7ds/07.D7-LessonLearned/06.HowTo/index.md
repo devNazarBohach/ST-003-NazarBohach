@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "06.HowTo"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Short how-tos: run the attack without hardware, trusted measurement run, good commit."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, howto, git, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -133,9 +133,47 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-003-NazarBohach -->
 
-# How To
+# HowTo
 
-Sekcia **How To** – vyplňte obsah podľa potreby.
+## Run the whole story on the board
 
----
+```bash
+cd tools/attack
+python attack.py --target serial:COM3:115200 recover --length 4   # learning variant (the board boots in it)
+# press B on the keypad (or send MODE SAFE) and run the same command: the attack fails
+cd ../show && python server.py --target serial:COM3:115200          # the same, as a dashboard for an audience
+```
+
+## EA model in Git with LemonTree
+
+See [How to – EA model in Git with LemonTree](./01.EA-Model-Git-LemonTree/index.md).
+
+## Run the whole story without hardware
+
+See the team repo [`docs/USAGE.md`](https://github.com/shot0071/brake-password/blob/main/docs/USAGE.md) (single source). Short version:
+
+```bash
+cd tools/emulator && python emulator.py --mode vulnerable      # terminal 1
+cd tools/attack   && python attack.py --target tcp:127.0.0.1:5555 recover --length 4   # terminal 2
+# restart the emulator with --mode hardened and run the same command: the attack fails
+```
+
+## Make a trusted measurement run (R2)
+
+```bash
+mkdir measurements/$(date +%F)-emulator
+python attack.py --target tcp:127.0.0.1:5555 measure --samples 25 --out ../../measurements/<run>/learning.csv
+python plot.py ../../measurements/<run>/learning.csv ../../measurements/<run>/hardened.csv --out ../../measurements/<run>/leak.png
+# write measurements/<run>/README.md: date, setup, firmware variant + commit, LEAK_US, RESP_US, samples, script commit
+```
+
+## Commit with a good message (R5)
+
+```bash
+git switch -c docs/wiring-update
+git add docs/WIRING.md firmware/hacklock/hacklock.ino
+git commit -m "fix(firmware): move servo to GPIO 18" -m "Pinout changed in WIRING.md in the same commit (R4). Refs: K000106"
+git push -u origin docs/wiring-update      # then open a Pull Request
+```
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

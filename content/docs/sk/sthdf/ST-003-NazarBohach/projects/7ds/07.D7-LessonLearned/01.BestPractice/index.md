@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "01.BestPractice"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "What worked in HackLock and why."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, best-practice, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,16 @@ fm_reserved2: ""
 
 # Best Practice
 
-Sekcia **Best Practice** – vyplňte obsah podľa potreby.
+| # | Practice | Why it worked | Principle |
+|---|---|---|---|
+| B1 | Simulator first (Wokwi + Python emulator), hardware second | firmware and attack tool were finished before the parts; no waiting | P18 |
+| B2 | One sketch with a variant switch, since 23 Nov at runtime | both variants always share the same pins, protocol and timing code; leak and fix are shown on one board without re-flashing | P13 |
+| B3 | Same text protocol `TRY 1234` for the board and the emulator | one attack tool for both targets | P12 |
+| B4 | Artificial `LEAK_US` delay in the learning firmware | the leak is visible in seconds even over a noisy USB link | P2 |
+| B5 | Writing the context (D3) before choosing technology | the ESP32 vs. Nano decision took minutes | P2 |
+| B6 | SSOT register with owners as roles | names change, roles stay; one place to update | P6 |
+| B7 | Separate measuring (`PROBE`) from acting (`TRY` moves the servo) | the servo no longer adds ~30 ms to a full match | P13 |
+| B8 | Two versions of the EA model (before / after) instead of one picture | LemonTree shows exactly what the fix changed; the history is the explanation | P16 |
+| B9 | Let the audience set the PIN (enrollment) | nobody can say the attack knew the code in advance | P13 |
 
----
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

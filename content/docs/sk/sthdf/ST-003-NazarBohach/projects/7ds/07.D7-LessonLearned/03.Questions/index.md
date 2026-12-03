@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "03.Questions"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Open questions of the HackLock project."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, questions, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,14 @@ fm_reserved2: ""
 
 # Questions
 
-Sekcia **Questions** – vyplňte obsah podľa potreby.
+Open questions, with the person or role who can answer them.
 
----
+| # | Question | For | Status |
+|---|---|---|---|
+| Q1 | Is an Enterprise Architect model of HackLock expected in the class model repository (KNIFE K000002)? | teacher | partly answered: the class model README asks for own branch + own package + PR; our model is prepared (branch `ST003-hacklock-timing`). Ask whether the PR will be merged into `main`. |
+| Q2 | Which KNIFE ID should my knowledge contribution get (now `K003001` as a working ID)? | teacher | open |
+| Q3 | When are the pitch and the final presentation? | teacher | open (dates to be announced) |
+| Q4 | Who holds the documentation & 7Ds role? | team | open |
+| Q5 | How small can `LEAK_US` get on the real board before the leak disappears in the noise? | firmware & security | open – with 1500 µs the margins were 1.1–1.9 ms (16 Nov); next probe: 500, 200, 0 µs (P5) |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

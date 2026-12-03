@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "05.NextSteps"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Next steps of HackLock."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, next-steps, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,14 @@ fm_reserved2: ""
 
 # Next Steps
 
-Sekcia **Next Steps** – vyplňte obsah podľa potreby.
+| # | Step | When |
+|---|---|---|
+| N1 | Close SSOT findings 1, 3–5 and 7–16 in the team repository | mid December |
+| N2 | ~~Assemble the hardware and measure both variants on the ESP32~~ ✅ 16 Nov; still: T7 and T10 on the board, R2 metadata | mid December |
+| N3 | Print the enclosure in FabLab, add the files to `hardware/` | mid December |
+| N3b | Push the EA branch `ST003-hacklock-timing`, open the PR, add the LemonTree screenshot | early December |
+| N4 | Rebuild test by someone outside the team | before the final presentation |
+| N5 | ~~Real-board numbers in KNIFE K003001~~ ✅ 3 Dec; still: the real-board plot as an image | before the final presentation |
+| N6 | After the semester: offer the kit as a lab exercise for a security course | after January |
 
----
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

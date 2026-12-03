@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "02.BadPractice"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "What went wrong in HackLock and how we fixed it."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, bad-practice, git, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,16 @@ fm_reserved2: ""
 
 # Bad Practice
 
-Sekcia **Bad Practice** – vyplňte obsah podľa potreby.
+| # | What happened | Effect | Fix |
+|---|---|---|---|
+| X1 | `__pycache__/*.pyc` committed to the team repository | noise in every commit diff | `.gitignore`, remove from the index (R5) |
+| X2 | The budget written in three places with three values | nobody knew the real figure | prices only in the README Hardware table (R1) |
+| X3 | Measurement CSVs overwritten in place, without metadata | an old plot could not be traced to code | dated run folders with a README (R2) |
+| X4 | The same commit message pushed three times in my repository ("Add authors …") | unreadable history | one logical change per commit, Conventional Commits (R5) |
+| X5 | Template branch with diagrams left unmerged for weeks | work of a team member not visible on `main` | small PRs, review within two days (R5, P18) |
+| X6 | README described folders and files that did not exist | readers followed wrong instructions | Definition of Done: docs updated in the same PR (R6) |
+| X7 | The first board run measured the full match together with the servo move | the 4-digit point jumped to ~39 ms in both variants and looked like a leak | measure with `PROBE`; actuation only on `TRY` |
+| X8 | Board results stored in `measurements/` root again, without commits of firmware and script | the run cannot be tied to exact code (repeat of X3) | dated folder + README for every run (R2), tag the firmware commit |
+| X9 | Two long-lived branches (`main` for code, `feature/template` for docs, diagrams, enclosure, 3D viewer) and firmware commits straight to `main` | no review; half of the team's work is not visible on `main` | small branches merged through PRs within days (R5, P18) |
 
----
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

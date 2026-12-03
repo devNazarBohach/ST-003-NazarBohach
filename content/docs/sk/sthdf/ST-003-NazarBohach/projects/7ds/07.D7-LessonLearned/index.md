@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "07.D7 LessonLearned"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Lessons learned in HackLock, written during the semester."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, lessons-learned, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,16 @@ fm_reserved2: ""
 
 # D7 – Lessons Learned
 
-Získané poznatky a odporúčania.
+Written during the semester, not only at the end (principle P15). The final [Reflexia](../../../students/reflexia/index.md) is built from these notes.
 
----
+| Page | Content |
+|---|---|
+| [Best Practice](./01.BestPractice/index.md) | what worked and we would do again |
+| [Bad Practice](./02.BadPractice/index.md) | what went wrong and how we fixed it |
+| [Questions](./03.Questions/index.md) | open questions for the teacher and the team |
+| [Proposals](./04.Proposals/index.md) | ideas for the project and the course |
+| [Next Steps](./05.NextSteps/index.md) | what comes after the semester |
+| [HowTo](./06.HowTo/index.md) | short practical guides |
+| [TroubleShooting](./07.TroubleShooting/index.md) | problems we hit and their solutions |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)

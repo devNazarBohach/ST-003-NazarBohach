@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "04.Proposals"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Proposals for the HackLock project and the course."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, proposals, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,16 @@ fm_reserved2: ""
 
 # Proposals
 
-Sekcia **Proposals** – vyplňte obsah podľa potreby.
+## For the project
 
----
+- Measure the natural leak (`LEAK_US = 0`) on the real board with many samples, to show how hard a real attack is without amplification.
+- Add a second experiment: response time measured on the board (`micros()`) vs. on the laptop, to show what the attacker really sees.
+- Model the attack and the fix also as a small ArchiMate/UML view for the class model, so future teams can reuse the package.
+- Stretch goal: detect automated probing by the regular timing between attempts and lock out for a while.
+
+## For the course
+
+- A short KNIFE on "how to write a good commit message" with examples from student repositories.
+- A shared checklist that links each of the seven deliverables to the 7Ds pages that feed it.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

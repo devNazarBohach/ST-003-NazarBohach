@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "07.TroubleShooting"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Problems met in HackLock and their solutions."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, troubleshooting, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -133,9 +133,18 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-003-NazarBohach -->
 
-# Troubleshooting
+# TroubleShooting
 
-Sekcia **Troubleshooting** – vyplňte obsah podľa potreby.
+| Problem | Cause | Solution |
+|---|---|---|
+| The first attempts after opening the serial port are lost | opening the port resets the ESP32 | wait ~2 s after opening (the tool does this) |
+| Keys land in the wrong place | row/column order of the keypad module is reversed | swap the two groups of four wires, or edit `rowPins` / `colPins` (see team repo `docs/WIRING.md`) |
+| ESP32 resets when the servo moves | brown-out from servo current | separate 5 V supply for the servo, grounds connected |
+| `recover` finds a wrong PIN on the learning firmware | too few samples for the noise | raise `--samples`, or raise `LEAK_US` in firmware and emulator together |
+| Why must `137999` be rejected separately? | the comparison looks only at the first 4 digits | the firmware checks the length first; the length is chosen by the attacker, so this check leaks nothing |
+| The full match (4 correct digits) takes ~39 ms in both variants | the servo and LEDs move on `OK` and disturb the serial timing | measure with `PROBE`, which never actuates (since 3 Dec) |
+| Only one tool can talk to the board | a serial port can be opened by one program at a time | close the Arduino Serial Monitor, `monitor.py`, `live.py` before `attack.py` or the dashboard |
+| `.qea` file is ~130 bytes after cloning the class model | Git LFS missing, only the pointer was checked out | `git lfs install`, then `git lfs pull` |
+| `git push` asks for a password | GitHub no longer accepts account passwords over HTTPS | use a Personal Access Token (PAT) or SSH key |
 
----
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)
