@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "students"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Overview and checklist of my seven STHDF deliverables (project HackLock, PRJ_711)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, deliverables, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,39 +135,27 @@ fm_reserved2: ""
 
 # 👥 Moje deliverables
 
-Toto je rozcestník k tvojim povinným výstupom pre tento predmet.
+Rozcestník k povinným výstupom predmetu. Projekt: **HackLock** – `PRJ_711_ST003_ST005_ST028`.
 
 ## Navigácia
 - 🧑‍🎓 [About Me](./about-me/index.md)
-- 🧩 [Knowledge Contribution](./knowledge-contribution/index.md)
+- 🧩 [Knowledge Contribution](./knowledge-contribution/index.md) → KNIFE [K003001](../../../knifes/K003001-timing-side-channel/index.md)
 - 🧭 [Project Summary](./project-summary/index.md)
 - 🏁 [Project Outcomes](./project-outcomes/index.md)
 - 🎤 [Pitch Presentation](./pitch-presentation/index.md)
 - 🎬 [Final Presentation](./final-presentation/index.md)
 - 🪞 [Reflexia](./reflexia/index.md)
 
-> ℹ️ Poznámka k **Knowledge Contribution**: toto deliverable je v systéme
-> reprezentované ako **KNIFE** (štandardná šablóna KNIFE s vlastným FM a
-> procesom) — podľa pokynov kurzu.
+Projektová dokumentácia (7Ds): [projects/7ds](../projects/7ds/index.md) · Model v Sparx EA: [Systems thinking](../projects/7ds/03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md), [PIN check before/after](../projects/7ds/04.D4-Design/01.PinCheck-BeforeAfter/index.md)
 
 ## Rýchly checklist
-- [ ] About Me vyplnené
-- [ ] Knowledge Contribution (KNIFE) publikované / referencované
-- [ ] Project Summary schválené vyučujúcim
-- [ ] Project Outcomes doplnené o odkazy (repo, video, demo)
-- [ ] Pitch hotový (5–7 min)
-- [ ] Finálna prezentácia hotová (10–12 min)
-- [ ] Reflexia pridaná
-
-## Ako pracovať (mini-návod)
-1. Otvor príslušnú stránku vyššie a doplň obsah.
-2. Pridaj odkazy na repozitár, video a demo (ak máš).
-3. Ulož zmeny, commitni a pushni:
-   ```bash
-   git add .
-   git commit -m "Update deliverables"
-   git push
-   ```
+- [x] About Me vyplnené
+- [ ] Knowledge Contribution (KNIFE) publikované / referencované – návrh K003001 hotový, ID potvrdí vyučujúci
+- [ ] Project Summary schválené vyučujúcim – vyplnené, čaká na schválenie
+- [ ] Project Outcomes doplnené o odkazy (repo, video, demo) – stav k 3. 12. vyplnený (meranie na doske hotové), chýba video a fotky
+- [ ] Pitch hotový (5–7 min) – osnova hotová, slajdy chýbajú
+- [ ] Finálna prezentácia hotová (10–12 min) – osnova hotová
+- [ ] Reflexia pridaná – poznámky priebežne v D7, text na konci semestra
 
 ## Navigácia
-- [↩️ Späť](../../index.md)
+- [↩️ Späť](../index.md)

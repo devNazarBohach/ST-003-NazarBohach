@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "project outcomes"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Current outcomes of HackLock by V-model level, compared with the Project Summary."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, outcomes, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,27 +135,42 @@ fm_reserved2: ""
 
 # 📦 Project Outcomes
 
+*Priebežný stav k 3. 12. 2026 – doplní sa po finálnej prezentácii.*
+
 ## 🔖 Stav projektu
-- Stručný update (čo funguje, čo nie)
+- **Works:** both variants on the **real ESP32** (switch at runtime, keys `A`/`B`); the attack tool recovered the PIN `1379` from timing alone in 601 attempts (16 Nov), the hardened variant answers in a flat ~10.4–10.8 ms; emulator; offline presentation dashboard (machine reveal, live keypad, human vs machine); enrollment of a PIN chosen by the audience; EA model with causal loops and before/after diagrams.
+- **Also (team, branch `feature/template`):** team 7Ds/SDLC pages with EA diagrams, breadboard photo, OpenSCAD enclosure, 3D web viewer with a simulated attack.
+- **Not yet:** printed enclosure; `feature/template` merged into `main`; hardened `recover` on the board (T7); measurement metadata (R2); rebuild test; demo video.
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. Business požiadavky
-2. Top Level Architecture
-3. Solution Architecture
-4. Analysis
-5. Design
-6. Implementation
-7. Verification & Testing
-8. Operation
+1. **Business požiadavky** – scope and success criteria: team repo `docs/scope.md`; [Goals](../../projects/7ds/01.D1-Management/01.Goals-Expectation/index.md)
+2. **Top Level Architecture** – keypad → ESP32 → servo/LEDs; laptop ↔ ESP32 over serial: [D4 – Design](../../projects/7ds/04.D4-Design/index.md)
+3. **Solution Architecture** – one sketch with a runtime variant switch, same `TRY`/`PROBE` protocol for board and emulator: [D4](../../projects/7ds/04.D4-Design/index.md), [PIN check before/after (EA)](../../projects/7ds/04.D4-Design/01.PinCheck-BeforeAfter/index.md)
+4. **Analysis** – context and technology choices: [D3 – Analysis](../../projects/7ds/03.D3-Analysis/index.md); causal loops of the leak: [Systems thinking (EA)](../../projects/7ds/03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md)
+5. **Design** – pinout `docs/WIRING.md`; EA diagrams in the team repo (branch `feature/template`, `sdlc/03-Design`)
+6. **Implementation** – firmware, emulator, tools: [D5](../../projects/7ds/05.D5-Implementation/index.md)
+7. **Verification & Testing** – T1–T10, emulator and board: [D6](../../projects/7ds/06.D6-Verification-Testing/index.md); data: team repo [`measurements/RESULTS.md`](https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md)
+8. **Operation** – classroom demo with the dashboard (team repo `tools/show/`), rebuild guide (in progress)
 
 ## 🏆 Finálny produkt
-- Čo tím reálne dodal
-- Ako to vyzerá (screenshoty, demo, repo link)
+- Repository: [shot0071/brake-password](https://github.com/shot0071/brake-password) (to be renamed `PRJ-711-HackLock`)
+- Simulation: [Wokwi](https://wokwi.com/projects/476424977323738113)
+- Board results and plot: team repo [`measurements/`](https://github.com/shot0071/brake-password/tree/main/measurements)
+- Demo video: *(link – TODO)*
+- Photo of the breadboard stand: team repo, branch `feature/template`, `sdlc/04-Implementation/img/breadboard.jpg`
 
 ## 🧭 Porovnanie s Project Summary
-- Čo sme plánovali vs. čo sme naozaj dodali
 
----
+| Planned | Delivered so far |
+|---|---|
+| Two firmware variants | ✅ one sketch, two variants |
+| Emulator | ✅ Python emulator over TCP, same protocol |
+| Measurement tool + plots | ✅ emulator and real board |
+| Hardware stand + enclosure | ✅ breadboard stand; ✅ enclosure designed (OpenSCAD); ⏳ printed |
+| Live demo for an audience | ✅ runtime switch, enrollment, offline dashboard (not planned at the start) |
+| Model of the problem in the course tools | ✅ Sparx EA + LemonTree (not planned at the start) |
+| Rebuild by an outsider | ⏳ |
+| Stretch: attack detection | not started (only after S1–S4) |
 
 ## Navigácia
 - [↩️ Späť](../index.md)

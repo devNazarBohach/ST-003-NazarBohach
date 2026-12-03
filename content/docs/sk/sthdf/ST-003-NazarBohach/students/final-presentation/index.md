@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "final presentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Outline of the HackLock final presentation (10-12 min)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, presentation, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,28 +135,41 @@ fm_reserved2: ""
 
 # 🎬 Final Presentation
 
+*Osnova (10–12 min). Meranie na doske hotové (16. 11.); doplniť video a fotky.*
+
 ## 🔖 Stav projektu
-- Stručný update (čo funguje, čo nie)
+- See [Project Outcomes](../project-outcomes/index.md) (single source of the current status).
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. Business požiadavky
-2. Top Level Architecture
-3. Solution Architecture
-4. Analysis
-5. Design
-6. Implementation
-7. Verification & Testing
-8. Operation
+1. Business požiadavky – scope and success criteria S1–S4
+2. Top Level Architecture – system picture
+3. Solution Architecture – one sketch, two variants, one protocol
+4. Analysis – context (D3), why ESP32, why `LEAK_US`; causal loops R1 from the EA model ([Systems thinking](../../projects/7ds/03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md))
+5. Design – pinout; PIN check before/after as EA activity diagrams and the LemonTree diff ([before/after](../../projects/7ds/04.D4-Design/01.PinCheck-BeforeAfter/index.md))
+6. Implementation – firmware, emulator, attack tool
+7. Verification & Testing – T1–T9, emulator vs. real board
+8. Operation – live demo, rebuild test result
 
 ## 🏆 Finálny produkt
-- Čo tím reálne dodal
-- Ako to vyzerá (screenshoty, demo, repo link)
+- Live demo: attack succeeds on learning, fails on hardened
+- Plot from the real board (`measurements/board-leak.png`, run of 16 Nov; metadata per R2)
+- Repository, video, photos (links in [Project Outcomes](../project-outcomes/index.md))
 
 ## 🧭 Porovnanie s Project Summary
-- Čo sme plánovali vs. čo sme naozaj dodali
+- Planned vs. delivered table from [Project Outcomes](../project-outcomes/index.md)
+- Lessons learned: 3 best and 3 bad practices from [D7](../../projects/7ds/07.D7-LessonLearned/index.md)
 
 ## ⏱️ Časovanie
 - 10–12 minút prezentácia + Q&A
+
+| Min | Part |
+|---|---|
+| 0–1 | hook + problem |
+| 1–4 | solution and architecture |
+| 4–7 | live demo: show → measure → fix |
+| 7–9 | results and V-model checks |
+| 9–11 | lessons learned, what next |
+| 11–12 | Q&A start |
 
 ## Navigácia
 - [↩️ Späť](../index.md)

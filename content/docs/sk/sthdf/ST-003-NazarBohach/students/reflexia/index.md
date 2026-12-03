@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "reflexia"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Reflection on the course; notes collected from D7, final text written at the end of the semester."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, reflexia]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,13 +135,28 @@ fm_reserved2: ""
 
 # 🪞 Reflexia a spätná väzba
 
-1. Čo bolo pre teba v tomto predmete/úlohe najľahšie?
-2. Čo bolo najťažšie a prečo?
-3. Čo nové si sa naučil?
-4. Ako by si postupoval inak, keby si mal začať odznova?
-5. Ako to súvisí s tvojím projektom alebo budúcou praxou?
-6. Akú jednu vetu by si chcel, aby si z tohto zapamätali tvoji spolužiaci?
-7. Čo by si odporučil na zlepšenie predmetu?
+*Reflexiu píšem sám na konci semestra (princíp P9: reflexia je moja, nie AI). Nižšie sú len podklady z priebežných poznámok v [D7 – Lessons Learned](../../projects/7ds/07.D7-LessonLearned/index.md).*
+
+1. **Čo bolo pre teba v tomto predmete/úlohe najľahšie?**
+   Podklady: firmware a nástroj na útok (moja doména).
+   *TODO – vlastnými slovami*
+2. **Čo bolo najťažšie a prečo?**
+   Podklady: udržať dokumentáciu a kód v zhode (SSOT nálezy), rovnomerná práca v tíme.
+   *TODO*
+3. **Čo nové si sa naučil?**
+   Podklady: 7Ds, V-model, SSOT/TSSOT, APV, QRM lead time, práca s Git workflow v tíme.
+   *TODO*
+4. **Ako by si postupoval inak, keby si mal začať odznova?**
+   Podklady: `.gitignore` a PR workflow od prvého dňa; merania hneď do datovaných priečinkov.
+   *TODO*
+5. **Ako to súvisí s tvojím projektom alebo budúcou praxou?**
+   Podklady: hardvérová bezpečnosť, side-channel analýza, diplomová práca.
+   *TODO*
+6. **Akú jednu vetu by si chcel, aby si z tohto zapamätali tvoji spolužiaci?**
+   *TODO*
+7. **Čo by si odporučil na zlepšenie predmetu?**
+   Podklady: [Proposals](../../projects/7ds/07.D7-LessonLearned/04.Proposals/index.md).
+   *TODO*
 
 ## Navigácia
 - [↩️ Späť](../index.md)

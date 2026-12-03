@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "pitch presentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Outline of the HackLock pitch (5-7 min)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, pitch, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,42 +135,42 @@ fm_reserved2: ""
 
 # 🎤 Pitch Presentation
 
+*Osnova pitchu (5–7 min). Slajdy: (odkaz doplniť).*
+
 ## 1. Problém
-- aký problém riešime
+One early `return` in a PIN or password check leaks the secret through timing. It is invisible in the code and students usually never see it happen.
 
 ## 2. Riešenie
-- čo ponúkame
+HackLock: a keypad lock you can break with a stopwatch – and then fix. Learning firmware leaks, hardened firmware does not; a laptop tool shows the difference live.
 
 ## 3. Hodnota
-- kto z toho profituje a ako
+- Teachers get a 10-minute hands-on demo of a real vulnerability class.
+- Students learn to *measure* a security claim, not only read about it.
+- The kit costs about €25–30 and can be rebuilt from the repository.
 
 ## 4. Biznis model
-- ako by sme to monetizovali (aj v hypotéze)
+Hypothesis: open-source kit + paid workshops / ready-made kits for schools and security meetups.
 
 ## 5. Tím
-- prečo sme my tí správni ľudia
+- Nazar Bohach (ST003) – firmware & security
+- Mykola Malesh (ST028) – fabrication & enclosure
+- Viktor Hutsuliak (ST005) – documentation & 7Ds *(to be confirmed)*
 
 ## 6. Call to action
-- čo potrebujeme od investorov (čas, peniaze, feedback)
+Feedback on the demo scenario; FabLab time for the enclosure; classmates to try the rebuild test.
 
-## 🛠️ Štruktúra pitchu
-1. **Problém** – aký problém riešime?
-2. **Riešenie** – čo sme vyvinuli?
-3. **Trh / Kontext** – pre koho to je, aký má dopad?
-4. **Tím** – kto sme, aké máme roly?
-5. **Výzva** – čo potrebujeme (čas, ľudí, investíciu)?
+## 🛠️ Štruktúra pitchu (slajdy)
+1. **Hook** – "This lock tells you its PIN if you listen to the time." (live: a volunteer sets a PIN with `C`, the dashboard "Machine reveal" finds it)
+2. **Problem** – early-exit comparison, one picture
+3. **Solution** – the device + the two firmware variants
+4. **Proof** – the staircase from the board (2.9 → 4.1 → 5.9 → 7.1 ms) vs. the flat line (≈ 10.4–10.8 ms); the causal loop R1 from the EA model explains why it snowballs
+5. **Team & plan** – roles, milestones, what we need
 
 ## ⏱️ Časovanie
-- Max 5–7 minút na prezentáciu
-- 2–3 minúty Q&A
+- 5–7 min + 2–3 min Q&A
 
 ## 📊 Podklady
-- 3–5 slajdov (stručné, vizuálne)
-- 1 demo / ukážka výsledku
-
-## 🧭 Tipy
-- Menej textu, viac vizualizácií
-- Jedna hlavná myšlienka na slide
+- 5 slides, 1 live demo on the board with the offline dashboard (emulator and recorded run as backup)
 
 ## Navigácia
 - [↩️ Späť](../index.md)

@@ -71,7 +71,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 15:00"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -140,7 +140,8 @@ fm_reserved2: ""
 | | |
 |---|---|
 | **Name** | Nazar Bohach |
-| **Student ID** | ST-003 |
+| **Student ID** | ST003 (personal repository `ST-003-NazarBohach`) |
+| **Project** | `PRJ_711_ST003_ST005_ST028` – HackLock |
 | **Study** | Master's programme, STU FIIT Bratislava (1st year) |
 | **GitHub** | [devNazarBohach](https://github.com/devNazarBohach) |
 | **E-mail** | bohachnazar@gmail.com |
@@ -178,7 +179,9 @@ What I want to gain: hands-on experience turning a security concept into a worki
 ## 🔗 My project
 
 - **HackLock**: an educational keypad lock that can be broken by a timing attack, and then fixed. See [Project Summary](../project-summary/index.md).
-- Team repository: [shot0071/brake-password](https://github.com/shot0071/brake-password)
+- Team repository: [shot0071/brake-password](https://github.com/shot0071/brake-password) (to be renamed `PRJ-711-HackLock`)
+- My role in the team: **firmware & security**
+- My knowledge contribution: [K003001 – Timing side channel](../../../../knifes/K003001-timing-side-channel/index.md)
 
 ## Navigation
 - [↩️ Back](../index.md)
