@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "knowledge contribution"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "My knowledge contribution: KNIFE K003001 on timing side channels (summary and link)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [sthdf, knife, security]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,37 +135,45 @@ fm_reserved2: ""
 
 # 📚 Knowledge Contribution
 
-Toto deliverable je v systéme reprezentované ako **KNIFE** — samostatný
-príspevok so štandardnou KNIFE štruktúrou (účel, princíp, aplikácia,
-detailný článok, tipy, hodnota).
+Toto deliverable je v systéme reprezentované ako **KNIFE**. Celý článok je tu:
+**[K003001 – Timing side channel: measuring and fixing an early-exit PIN check](../../../../knifes/K003001-timing-side-channel/index.md)**
+
+*(`K003001` je pracovné ID odvodené od ST003; finálne ID potvrdí vyučujúci.)*
 
 ## 🔖 Názov a stručný popis
-- Téma, ktorou prispievam
-- Prečo je dôležitá
+- **Téma:** how a single early `return` in a PIN comparison leaks the PIN through response time, how to measure it, and how to fix it with a constant-time check.
+- **Prečo je dôležitá:** the same bug appears in passwords, API tokens and MAC checks; it is invisible in code review unless you know what to look for.
 
 ## 🎯 Čo rieši (účel, cieľ)
+Makes an invisible class of security bug visible and measurable, so a student can see it, reproduce it and fix it.
 
 ## 🧩 Ako to rieši (princíp)
+If the check time depends on how many leading characters are correct, an attacker can guess one character at a time: 4 × 10 tries instead of 10 000. Constant-time comparison plus a fixed total response time removes the dependency.
 
 ## 🧪 Ako to použiť (aplikácia)
-
----
+A checklist for any secret comparison and a step-by-step lab with the HackLock emulator or board – see the KNIFE.
 
 ## ⚡ Rýchly návod (Top)
+On the board (or the emulator) in the learning variant `attack.py recover` finds the PIN → press `B` (hardened) → the same attack fails. On the real ESP32 the PIN `1379` was recovered in 601 attempts (16 Nov 2026).
 
 ## 📜 Detailný článok
+In the KNIFE [K003001](../../../../knifes/K003001-timing-side-channel/index.md).
 
 ## 💡 Tipy a poznámky
+Measure on the attacker's side; median, not mean; check the input length first; one switch between variants.
 
 ## ✅ Hodnota / Zhrnutie
+A reusable, measured example of a timing side channel and its fix, tied to KNIFE K000103 (context) and K000106 (trusted measurements).
 
 ## 🗂️ Taxonómia KNIFE
-- **Kategória:** (napr. IT, Startup, Teamwork)
-- **Typ:** (návod, prípadová štúdia, reflexia)
-- **Tagy:** (kľúčové slová)
+- **Kategória:** IT Security / Embedded
+- **Typ:** tutorial, case study
+- **Tagy:** knife, security, side-channel, embedded, esp32, tutorial
 
 ## 🌍 Referencie
-- Linky na zdroje, ktoré som použil
+- P. Kocher, *Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems*, CRYPTO 1996
+- Python `hmac.compare_digest` documentation
+- HackLock team repository: [shot0071/brake-password](https://github.com/shot0071/brake-password)
 
 ## Navigácia
 - [↩️ Späť](../index.md)
