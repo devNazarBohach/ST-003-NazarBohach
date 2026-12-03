@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "06.D6 Verification Testing"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "HackLock test plan T1-T9 with results on the emulator and the ESP32."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, testing, v-model, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,27 @@ fm_reserved2: ""
 
 # D6 – Verification & Testing
 
-Overenie kvality a testovanie.
+Each design level has its check (V-model, principle P3).
 
----
+## Test plan and results
+
+| # | Test | Level | Expected | Result (emulator) | Result (ESP32) |
+|---|---|---|---|---|---|
+| T1 | Correct PIN `1379` | unit | `OK`, servo opens, green LED | ✅ `OK` (servo/LED only on board) | ✅ 16 Nov: `TRY 1379 → OK` (end of `recover`) |
+| T2 | Wrong PIN | unit | `NO`, red LED | ✅ | ✅ every wrong candidate in the 16 Nov run answered `NO` |
+| T3 | Too long input `137999` | unit | `NO` (length check) | ✅ `NO` | ⏳ |
+| T4 | Learning firmware: response time by number of correct leading digits | integration | grows by about 1.5 ms per digit | ✅ medians 47 µs, 1.61, 3.16, 4.65, 6.15 ms | ✅ 16 Nov: medians 2.92, 4.07, 5.93, 7.06 ms for 0–3 digits |
+| T5 | `attack.py recover` on the learning firmware | system | recovers `1379` | ✅ 23 Nov: recovered `1379` in 601 attempts, margin ≈ 1.5 ms per digit | ✅ 16 Nov: recovered `1379` in 601 attempts, margins 1.15 / 1.86 / 1.38 ms for digits 1–3 |
+| T6 | Hardened firmware: response time by prefix | integration | flat, within noise | ✅ medians 8.15–8.22 ms, no trend | ✅ 16 Nov: medians 10.35–10.79 ms, no trend |
+| T7 | `attack.py recover` on the hardened firmware | system | fails to recover the PIN | ✅ 23 Nov: guessed `1405` → `NO`; margins 3–66 µs (noise) | ⏳ not run yet – press `B`, run `recover`, store the log |
+| T8 | Keypad entry by a human | acceptance | same behaviour as over serial | n/a | ⏳ dashboard “live keypad” mode exists (3 Dec); result not recorded yet |
+| T10 | Full match is not part of the leak | integration | with `PROBE`, 4 correct digits take about as long as 3 + `LEAK_US` | n/a | ⏳ re-measure: on 16 Nov the full match took ~39 ms in both variants because the servo moved (fixed by `PROBE`, 3 Dec) |
+| T9 | Rebuild test by someone outside the team | acceptance | kit works from the repository alone | ⏳ | ⏳ |
+
+Emulator: T4 and T6 from the run of 7 Nov 2026 (25 samples per prefix); T1–T3, T5 and T7 re-run on 23 Nov 2026. ESP32: run of 16 Nov 2026 on `serial:COM3:115200`, 20 samples per prefix for `measure`, 15 per candidate for `recover`; data, logs and plot in team repo [`measurements/`](https://github.com/shot0071/brake-password/tree/main/measurements) with [`RESULTS.md`](https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md). The board files still need the R2 metadata (firmware commit `7f00f63`, script commit) – SSOT finding 8.
+
+## How results count
+
+A result is used in docs or slides only if it meets the TSSOT rule R2 in [Rules](../01.D1-Management/04.Decisions/02.Rules/index.md): raw CSV, script commit, firmware variant and commit, `LEAK_US` / `RESP_US`, date, setup and number of samples.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)

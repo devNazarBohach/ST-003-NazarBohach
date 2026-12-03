@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "02.D2 Motivation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Why HackLock: motivation of the team and value for the course."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, motivation, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,18 @@ fm_reserved2: ""
 
 # D2 – Motivation
 
-Stakeholderi, dôvody a dopady.
+## Why HackLock
 
----
+Timing side channels are one of the most common and least visible classes of security bugs: a single early `return` in a comparison can leak a secret. Students usually meet them only in theory. HackLock makes the leak **visible, measurable and fixable** on a small physical device that anyone can rebuild for about the price of a textbook.
+
+## Why this matters to us
+
+- **For me:** my academic focus is hardware security and side-channel analysis. This project turns that knowledge into a working teaching kit and a KNIFE article.
+- **For the team:** a project with a clear, cheap and demonstrable result, where each role (firmware, fabrication, documentation) has a visible part.
+- **For the course:** a complete example of 7Ds, V-model and SSOT applied to a small hardware + software system.
+
+## Who benefits
+
+See [Stakeholder Analysis](./01.StakeholderAnalysis/index.md) for the full list with each stakeholder's view (APV, principle P17).
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)

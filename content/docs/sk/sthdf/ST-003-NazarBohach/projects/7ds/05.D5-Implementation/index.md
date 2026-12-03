@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "05.D5 Implementation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "What is implemented in HackLock and where in the team repository."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, implementation, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,31 @@ fm_reserved2: ""
 
 # D5 – Implementation
 
-Realizácia a implementačné detaily.
+What is implemented and where (team repository [shot0071/brake-password](https://github.com/shot0071/brake-password)).
 
----
+| Part | Path in the team repo | State |
+|---|---|---|
+| Firmware (both variants, runtime switch, enrollment, `PROBE`) | `firmware/hacklock/hacklock.ino` | ✅ Wokwi and the real ESP32 |
+| Wokwi project files | `wokwi/diagram.json`, `wokwi/libraries.txt` | ✅ |
+| Desktop emulator (same timing, TCP) | `tools/emulator/emulator.py` | ✅ |
+| Attack / measurement tool (`recover`, `measure`) | `tools/attack/attack.py` | ✅ emulator and real board |
+| Self-test of the whole experiment on the emulator | `tools/attack/selftest.py` | ✅ |
+| Live timing view, read-only serial monitor | `tools/attack/live.py`, `tools/attack/monitor.py` | ✅ |
+| Presentation dashboard (machine reveal, live keypad, human vs machine), offline | `tools/show/` | ✅ |
+| Plot of the leak | `tools/attack/plot.py` → `measurements/` | ✅ |
+| Wiring guide | `docs/WIRING.md` | ✅ |
+| Usage guide | `docs/USAGE.md` | ✅ |
+| Enclosure and part models (OpenSCAD) | `hardware/` on branch `feature/template` | ✅ designed; ⏳ printed / merged into `main` |
+| 3D web viewer (model, lid physics, simulated attack, short course) | branch `gh-pages` | ✅ 2 Dec |
+| EA model (causal loops, activity diagrams) | class model repo, branch `ST003-hacklock-timing` | ✅ prepared, ⏳ PR |
+
+## How to run it
+
+The steps are in the team repo [`docs/USAGE.md`](https://github.com/shot0071/brake-password/blob/main/docs/USAGE.md) (single source). In short: on the board, run `attack.py --target serial:COM3:115200 recover --length 4` in the learning variant, press `B` (hardened) and run it again – it fails. Without hardware the same works with the emulator (`--mode vulnerable` / `--mode hardened`). For an audience: `tools/show/server.py`.
+
+## Implementation notes
+
+- On the ESP32 the timing is taken on the laptop (response time), not on the board (check time), because that is what an attacker sees (glossary, R3).
+- The serial port open resets the ESP32; the tool waits 2 s before the first attempt.
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)

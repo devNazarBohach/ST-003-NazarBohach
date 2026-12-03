@@ -73,7 +73,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 15:30"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -141,7 +141,7 @@ Context of the **HackLock** project, described *before* any technology decision,
 
 Rule we follow: while the context is undefined, discussions about the "best" solution go nowhere. Once the context is written down, it gives us constraints and boundaries, and most decisions become quick.
 
-Related pages: [Principles](../01.D1-Management/04.Decisions/01.Principles/index.md) · [Rules](../01.D1-Management/04.Decisions/02.Rules/index.md)
+Related pages: [Principles](../01.D1-Management/04.Decisions/01.Principles/index.md) · [Rules](../01.D1-Management/04.Decisions/02.Rules/index.md) · [Systems thinking: the timing leak as causal loops](./02.SystemsThinking-TimingLeak/index.md) · [Resources](./01.Resources/index.md)
 
 ## 1. Context map
 
@@ -154,7 +154,7 @@ Related pages: [Principles](../01.D1-Management/04.Decisions/01.Principles/index
 | **Constraints** | Parts are paid from our own money (budget: see the Hardware table in the team README); enclosure made in the faculty FabLab; one semester; the demo must work live in a classroom. |
 | **Ethics / scope** | Attacks only against our own firmware on our own board. |
 
-Team repository: [shot0071/brake-password](https://github.com/shot0071/brake-password) (being renamed to HackLock).
+Team repository: [shot0071/brake-password](https://github.com/shot0071/brake-password) (to be renamed to `PRJ-711-HackLock`, the course naming `PRJ-YYY-Name`).
 
 ## 2. What the context tells us
 
@@ -196,8 +196,8 @@ KNIFE K000103: no technology is perfect for every context. We compare options wi
 
 ## 4. Open questions
 
-- PRJ number and the final team list: to be confirmed with the teacher.
-- Who takes the documentation & 7Ds role.
+- ~~PRJ number and the final team list~~ – confirmed in the class evidence table: `PRJ_711_ST003_ST005_ST028`.
+- Who takes the documentation & 7Ds role (to be written in the team README).
 - One agreed budget figure (see the SSOT check in [Rules](../01.D1-Management/04.Decisions/02.Rules/index.md)).
 
 ---

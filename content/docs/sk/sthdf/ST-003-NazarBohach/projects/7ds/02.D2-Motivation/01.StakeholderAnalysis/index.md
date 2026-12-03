@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "01.StakeholderAnalysis"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "HackLock stakeholders analysed with APV (asset, perspective, view) from KNIFE K000107."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Nazar Bohach"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Nazar Bohach"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: [7ds, stakeholders, apv, knife, hacklock]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-05 18:28"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "in-progress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -83,7 +83,7 @@ privacy: "public"
 # ⚖ INTELLECTUAL PROPERTY -------------------------------------------
 
 # Držiteľ práv k obsahu – dopĺňa skript
-rights_holder_content: "Roman Kazicka"
+rights_holder_content: "Nazar Bohach"
 
 # Systémový vlastník práv
 rights_holder_system: "CAA / KNIFE / LetItGrow"
@@ -95,7 +95,7 @@ license: "CC-BY-NC-SA-4.0"
 disclaimer: "Use at your own risk. Methods provided as-is; participation is voluntary and context-aware."
 
 # Copyright
-copyright: "© 2025 Roman Kazicka"
+copyright: "© 2026 Nazar Bohach"
 
 
 # 🔗 ORIGIN / PROVENANCE ---------------------------------------------
@@ -135,7 +135,25 @@ fm_reserved2: ""
 
 # Stakeholder Analysis
 
-Sekcia **Stakeholder Analysis** – vyplňte obsah podľa potreby.
+Built with APV from KNIFE [K000107 – Taxonomy and Ontology](https://knifes.systemthinking.sk/en/knifes/K000107_TaxonomyAndOntology/) (principle P17): for each stakeholder we ask **what asset** they care about, **from which perspective**, and **what view** they need.
 
----
+## Stakeholder map
+
+| Stakeholder | Interest | Influence | Asset | Perspective | View they need |
+|---|---|---|---|---|---|
+| Teacher (course owner) | high | high | the whole project | assessment: method, results, documentation | Project Summary, 7Ds pages, final presentation |
+| Team members | high | high | firmware, tools, enclosure, docs | delivery: what is done, what is next | team repo, issues, PRs, Reportings |
+| Classmates | medium | low | the attack and the fix | learner: "how does the leak work?" | live demo, response-time plot, KNIFE article |
+| Future students / teachers | medium | low | the kit | rebuilder: "can I repeat it?" | rebuild guide, wiring, parts list, usage |
+| FabLab / SmartLab staff | low | medium | the enclosure | resources: machine time, materials | enclosure files, material list |
+| Security community (secondary) | low | low | the concept | practitioner: constant-time comparison | KNIFE article, code |
+
+## Engagement
+
+| Group | How we keep them informed |
+|---|---|
+| High interest, high influence (teacher, team) | weekly commits and notes, questions raised at the lab session |
+| High interest, low influence (classmates, future students) | demo, published repository, KNIFE article |
+| Low interest, medium influence (FabLab) | ask early for machine time, bring ready files |
+
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)
