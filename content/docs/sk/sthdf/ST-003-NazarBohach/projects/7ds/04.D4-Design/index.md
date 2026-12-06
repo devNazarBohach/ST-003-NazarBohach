@@ -71,7 +71,7 @@ locale: "sk"
 created: "2026-10-05 18:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-12-03 23:40"
+modified: "2026-12-03 22:00"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -138,7 +138,6 @@ fm_reserved2: ""
 The design artifacts live in the team repository and, for the system-thinking and behaviour diagrams, in the class EA model (SSOT, R1). This page gives the overview and links.
 
 - [PIN check – before and after](./01.PinCheck-BeforeAfter/index.md): UML activity diagrams of both variants from Sparx EA, compared as two model versions in LemonTree.
-- [Interactive demo: why timing leaks matter](./02.LaptopDemo/index.md): self-contained, offline HTML page — set a password on a fictional laptop login and watch a simulated timing attack recover it (or fail against the constant-time fix).
 
 ## System overview
 
