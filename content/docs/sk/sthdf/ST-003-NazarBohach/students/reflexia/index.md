@@ -135,28 +135,20 @@ fm_reserved2: ""
 
 # 🪞 Reflexia a spätná väzba
 
-*Reflexiu píšem sám na konci semestra (princíp P9: reflexia je moja, nie AI). Nižšie sú len podklady z priebežných poznámok v [D7 – Lessons Learned](../../projects/7ds/07.D7-LessonLearned/index.md).*
-
 1. **Čo bolo pre teba v tomto predmete/úlohe najľahšie?**
-   Podklady: firmware a nástroj na útok (moja doména).
-   *TODO – vlastnými slovami*
+   Najľahšie pre mňa bolo pracovať v tíme, pretože moji kolegovia sú veľmi zodpovední, a aj samotná práca na projekte bola ľahká, keďže ide o tému, ktorá ma naozaj zaujíma.
 2. **Čo bolo najťažšie a prečo?**
-   Podklady: udržať dokumentáciu a kód v zhode (SSOT nálezy), rovnomerná práca v tíme.
-   *TODO*
+   Nemôžem vyzdvihnúť niečo konkrétne a označiť to za najťažšie, ale písanie a vypĺňanie dokumentácie bolo jednou z najnudnejších činností, ale chápem, aké dôležité je to      robiť.
 3. **Čo nové si sa naučil?**
-   Podklady: 7Ds, V-model, SSOT/TSSOT, APV, QRM lead time, práca s Git workflow v tíme.
-   *TODO*
+   7Ds, V-model, SSOT/TSSOT, APV, QRM lead time.
 4. **Ako by si postupoval inak, keby si mal začať odznova?**
-   Podklady: `.gitignore` a PR workflow od prvého dňa; merania hneď do datovaných priečinkov.
-   *TODO*
+   merania hneď do datovaných priečinkov.
 5. **Ako to súvisí s tvojím projektom alebo budúcou praxou?**
-   Podklady: hardvérová bezpečnosť, side-channel analýza, diplomová práca.
-   *TODO*
+   Táto téma je pre mňa osobne veľmi zaujímavá, keďže moja bakalárska práca aj diplomová práca sa týkali kyberbezpečnosti a hardvéru; dá sa tiež povedať, že aj v práci sa      venujem podobnej oblasti.
 6. **Akú jednu vetu by si chcel, aby si z tohto zapamätali tvoji spolužiaci?**
-   *TODO*
+   Je to pekný predmet, v ktorom sa dá veľa naučiť
 7. **Čo by si odporučil na zlepšenie predmetu?**
-   Podklady: [Proposals](../../projects/7ds/07.D7-LessonLearned/04.Proposals/index.md).
-   *TODO*
+   nič zásadné, snáď len to, aby bola dokumentácia lepšie štruktúrovaná a aby bolo jasné, čo treba vyplniť
 
 ## Navigácia
 - [↩️ Späť](../index.md)
