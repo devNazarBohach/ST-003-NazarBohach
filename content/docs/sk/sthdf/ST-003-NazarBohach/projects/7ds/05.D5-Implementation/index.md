@@ -149,7 +149,7 @@ What is implemented and where (team repository [shot0071/brake-password](https:/
 | Plot of the leak | `tools/attack/plot.py` → `measurements/` | ✅ |
 | Wiring guide | `docs/WIRING.md` | ✅ |
 | Usage guide | `docs/USAGE.md` | ✅ |
-| Enclosure and part models (OpenSCAD) | `hardware/` on branch `feature/template` | ✅ designed; ⏳ printed / merged into `main` |
+| Enclosure and part models (OpenSCAD) | `hardware/` on branch `feature/template` | ✅ designed and printed in FabLab; ⏳ merged into `main` |
 | 3D web viewer (model, lid physics, simulated attack, short course) | branch `gh-pages` | ✅ 2 Dec |
 | EA model (causal loops, activity diagrams) | class model repo, branch `ST003-hacklock-timing` | ✅ prepared, ⏳ PR |
 

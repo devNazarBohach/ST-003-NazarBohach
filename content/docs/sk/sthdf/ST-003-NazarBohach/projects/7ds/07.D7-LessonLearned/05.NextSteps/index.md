@@ -138,7 +138,7 @@ fm_reserved2: ""
 | # | Step | When |
 |---|---|---|
 | N1 | Close SSOT findings 1, 3–5 and 7–16 in the team repository | mid December |
-| N2 | ~~Assemble the hardware and measure both variants on the ESP32~~ ✅ 16 Nov; still: T7 and T10 on the board, R2 metadata | mid December |
+| N2 | ~~Assemble the hardware and measure both variants on the ESP32~~ ✅ 16 Nov; still: T10 on the board, R2 metadata | mid December |
 | N3 | Print the enclosure in FabLab, add the files to `hardware/` | mid December |
 | N3b | Push the EA branch `ST003-hacklock-timing`, open the PR, add the LemonTree screenshot | early December |
 | N4 | Rebuild test by someone outside the team | before the final presentation |

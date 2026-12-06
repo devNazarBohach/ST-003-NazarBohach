@@ -144,7 +144,7 @@ Updated 3 Dec 2026. The main risks are first listed in the team repository [`doc
 | R-3 | Servo causes brown-out resets of the ESP32 | medium | medium | separate 5 V supply with shared GND (see team repo `docs/WIRING.md`) | fabrication & enclosure |
 | R-4 | Uneven work in the team, one person carries the project | medium | high | issues with owners, PR reviews, at least one commit per week per member (P11, R5) | documentation & 7Ds |
 | R-5 | Docs and code drift apart (wrong pins, prices, names) | high | medium | SSOT register R1, glossary R3, Definition of Done R6 | everyone |
-| R-6 | Live demo fails in the classroom | low | high | offline dashboard (no Wi-Fi needed), runtime switch (no re-flash), emulator and a recorded video as backup | firmware & security |
+| R-6 | Live demo fails in the classroom | low | high | offline dashboard (no Wi-Fi needed), runtime switch (no re-flash), the simulation built into the presentation slides as backup | firmware & security |
 | R-9 | Physical side effects (servo, LEDs) distort the timing | ~~medium~~ low | medium | measure with `PROBE` (no actuation); actuation only on `TRY` (since 3 Dec) | firmware & security |
 | R-7 | Not enough time before presentations (exam period) | medium | medium | roadmap with weekly scope; stretch goal only after S1–S4 | documentation & 7Ds |
 | R-8 | Project is misread as an attack tool | low | medium | clear scope: only our own device, teaching purpose | everyone |

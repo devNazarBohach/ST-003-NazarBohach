@@ -143,6 +143,7 @@ Where each output is published, so nobody has to search for it (one place per ou
 | Simulation | [Wokwi project](https://wokwi.com/projects/476424977323738113) (a copy of the sketch from the repository, never edited only in Wokwi) |
 | My deliverables, 7Ds, KNIFE | this repository [devNazarBohach/ST-003-NazarBohach](https://github.com/devNazarBohach/ST-003-NazarBohach) |
 | Class dashboard | [sthdf-2026.systemthinking.sk](https://sthdf-2026.systemthinking.sk/) (transfer done by the teacher) |
-| Presentation slides, demo video | linked from [Pitch](../../../../students/pitch-presentation/index.md) and [Final presentation](../../../../students/final-presentation/index.md) once recorded |
+| Presentation slides | team repository, branch `feature/template`, `tools/web3d/site`, linked from [Pitch](../../../../students/pitch-presentation/index.md) and [Final presentation](../../../../students/final-presentation/index.md) |
+| Demo | shown live on the real board at the presentation (no recorded video) |
 
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

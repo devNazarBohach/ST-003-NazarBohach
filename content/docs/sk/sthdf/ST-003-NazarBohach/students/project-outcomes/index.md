@@ -167,9 +167,10 @@ fm_reserved2: ""
 | Two firmware variants | ✅ one sketch, two variants |
 | Emulator | ✅ Python emulator over TCP, same protocol |
 | Measurement tool + plots | ✅ emulator and real board |
-| Hardware stand + enclosure | ✅ breadboard stand; ✅ enclosure designed (OpenSCAD); ⏳ printed |
+| Hardware stand + enclosure | ✅ breadboard stand; ✅ enclosure designed (OpenSCAD) and printed in FabLab |
 | Live demo for an audience | ✅ runtime switch, enrollment, offline dashboard (not planned at the start) |
 | Model of the problem in the course tools | ✅ Sparx EA + LemonTree (not planned at the start) |
+| Demo video | replaced by a live demo on the real board |
 | Rebuild by an outsider | ⏳ |
 | Stretch: attack detection | not started (only after S1–S4) |
 

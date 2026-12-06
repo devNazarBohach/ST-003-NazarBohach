@@ -142,7 +142,7 @@ Week-by-week plan to the end of the semester, updated 3 Dec 2026 (finished weeks
 | ~~16 Nov~~ | ~~Real hardware~~ | ✅ both variants on the ESP32, board measurement | ✅ breadboard assembly | — |
 | ~~30 Nov – 6 Dec~~ | Live demo, model | ✅ runtime switch, enrollment, dashboard; EA model + LemonTree diff (push + PR) | enclosure files into `hardware/` | 7Ds pages, KNIFE |
 | 7–13 Dec | Clean repository, close the SSOT findings | `.gitignore`, remove `__pycache__`, dated measurement folder with metadata, tags | print the enclosure, one budget figure | merge the template branch, rename the repo to `PRJ-711-HackLock`, team table with Viktor |
-| 14–20 Dec | Verify and present | hardened `recover` on the board (T7), rebuild test fixes | photos and short video for the docs | rebuild test, D6 report, pitch slides |
+| 14–20 Dec | Verify and present | rebuild test fixes | photos for the docs | rebuild test, D6 report |
 | Jan | Finish | stretch goal only if S1–S4 are done | — | final presentation, Reflexia |
 
 Order of work follows the V-model in [Principles](../04.Decisions/01.Principles/index.md), P3: every step on the left side has its check on the right side.

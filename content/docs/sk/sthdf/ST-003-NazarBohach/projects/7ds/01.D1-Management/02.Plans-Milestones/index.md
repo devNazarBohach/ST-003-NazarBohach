@@ -147,7 +147,7 @@ Status as of 3 Dec 2026. Evidence for each finished milestone is a commit in the
 | M6 | Hardware assembled, firmware flashed on the real ESP32 | early Dec | ✅ done 16 Nov (breadboard) | team repo `8800e2a`, `7f00f63`; breadboard photo on `feature/template` (`242527e`) |
 | M7 | Measurement on the real board (both variants) | early Dec | ✅ done 16 Nov | team repo `7f00f63`, [`measurements/RESULTS.md`](https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md); metadata per R2 still incomplete |
 | M7b | Live demo without re-flashing: runtime mode switch, enrollment, `PROBE`, presentation dashboard | early Dec | ✅ done 3 Dec | team repo `461b130`, `d413d17`, `1b7048e` |
-| M8 | Enclosure made in FabLab | mid Dec | ⏳ open – OpenSCAD enclosure and part models on `feature/template` (`c852218`, 2 Dec); print status to confirm | `hardware/enclosure/` |
+| M8 | Enclosure made in FabLab | mid Dec | ✅ done – printed in FabLab, the kit is assembled in it; OpenSCAD models on `feature/template` (`c852218`) | `hardware/enclosure/` |
 | M9 | Pitch (5–7 min) | date set by the teacher | ⏳ open | [Pitch](../../../../students/pitch-presentation/index.md) |
 | M10 | Rebuild test by someone outside the team | before the final presentation | ⏳ open | notes in [D6](../../06.D6-Verification-Testing/index.md) |
 | M12 | EA model of HackLock in the class model repository (own package, two versions, LemonTree diff) | early Dec | ⏳ prepared 3 Dec, waiting for push + PR | branch `ST003-hacklock-timing`, [Systems thinking](../../03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md) |

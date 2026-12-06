@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # 🎬 Final Presentation
 
-*Osnova (10–12 min). Meranie na doske hotové (16. 11.); doplniť video a fotky.*
+*Osnova (10–12 min). Slajdy: 3D prezentácia tímu, celá verzia (15 slajdov), odkaz a spustenie na stránke [Pitch](../pitch-presentation/index.md). Demo naživo na skutočnej doske.*
 
 ## 🔖 Stav projektu
 - See [Project Outcomes](../project-outcomes/index.md) (single source of the current status).
@@ -147,13 +147,13 @@ fm_reserved2: ""
 4. Analysis – context (D3), why ESP32, why `LEAK_US`; causal loops R1 from the EA model ([Systems thinking](../../projects/7ds/03.D3-Analysis/02.SystemsThinking-TimingLeak/index.md))
 5. Design – pinout; PIN check before/after as EA activity diagrams and the LemonTree diff ([before/after](../../projects/7ds/04.D4-Design/01.PinCheck-BeforeAfter/index.md))
 6. Implementation – firmware, emulator, attack tool
-7. Verification & Testing – T1–T9, emulator vs. real board
-8. Operation – live demo, rebuild test result
+7. Verification & Testing – T1–T10, emulator vs. real board
+8. Operation – live demo; rebuild test by someone outside the team not done (T9)
 
 ## 🏆 Finálny produkt
 - Live demo: attack succeeds on learning, fails on hardened
 - Plot from the real board (`measurements/board-leak.png`, run of 16 Nov; metadata per R2)
-- Repository, video, photos (links in [Project Outcomes](../project-outcomes/index.md))
+- Repository and photos (links in [Project Outcomes](../project-outcomes/index.md)); live demo instead of a video
 
 ## 🧭 Porovnanie s Project Summary
 - Planned vs. delivered table from [Project Outcomes](../project-outcomes/index.md)
@@ -162,14 +162,15 @@ fm_reserved2: ""
 ## ⏱️ Časovanie
 - 10–12 minút prezentácia + Q&A
 
-| Min | Part |
-|---|---|
-| 0–1 | hook + problem |
-| 1–4 | solution and architecture |
-| 4–7 | live demo: show → measure → fix |
-| 7–9 | results and V-model checks |
-| 9–11 | lessons learned, what next |
-| 11–12 | Q&A start |
+| Min | Slides | Part |
+|---|---|---|
+| 0:00–0:50 | 1–2 | title, team, plan |
+| 0:50–4:20 | 3–6 | two wrong PINs with different times, where the PIN is checked, byte-by-byte compare, the fix |
+| 4:20–5:50 | 7–8 | the same bug in real systems (Xbox 360, Keyczar, OpenID) and related attacks |
+| 5:50–8:50 | 9–11 | HackLock live: the box, correct and wrong PIN, attack in mode `A` finds the PIN, in mode `B` it fails |
+| 8:50–10:10 | 12–13 | measured on the real board, honest limits |
+| 10:10–10:55 | 14–15 | team, what next, sources |
+| 11–12 | – | Q&A |
 
 ## Navigácia
 - [↩️ Späť](../index.md)

@@ -160,17 +160,22 @@ Hypothesis: open-source kit + paid workshops / ready-made kits for schools and s
 Feedback on the demo scenario; FabLab time for the enclosure; classmates to try the rebuild test.
 
 ## 🛠️ Štruktúra pitchu (slajdy)
-1. **Hook** – "This lock tells you its PIN if you listen to the time." (live: a volunteer sets a PIN with `C`, the dashboard "Machine reveal" finds it)
-2. **Problem** – early-exit comparison, one picture
-3. **Solution** – the device + the two firmware variants
-4. **Proof** – the staircase from the board (2.9 → 4.1 → 5.9 → 7.1 ms) vs. the flat line (≈ 10.4–10.8 ms); the causal loop R1 from the EA model explains why it snowballs
-5. **Team & plan** – roles, milestones, what we need
+Pitch path of the team deck (9 slides, about 5:20):
+1. **HackLock** – what it is, the same bug in Xbox 360 (2007) and Google Keyczar (2009)
+2. **Two tries, two NOs** – `0000` and `1000` are both wrong, but `1000` answers about 1 ms later (measured on the board)
+3. **Where the PIN is checked** – keypad → ESP32 → chip → four bytes in memory
+4. **It happened outside school** – timeline 2003–2024
+5. **This is HackLock** – the box in 3D, modes `A` and `B`
+6. **Try it** – wrong PIN → red LED, right PIN → the lid opens
+7. **40 tries instead of 10 000** – the attack finds the PIN in mode `A`, fails in mode `B`
+8. **Team and what next** – roles, a kit for school labs
+9. **Sources**
 
 ## ⏱️ Časovanie
 - 5–7 min + 2–3 min Q&A
 
 ## 📊 Podklady
-- 5 slides, 1 live demo on the board with the offline dashboard (emulator and recorded run as backup)
+- 9 slides, live demo on the board with the offline dashboard; backup: the simulation built into the slides
 
 ## Navigácia
 - [↩️ Späť](../index.md)
