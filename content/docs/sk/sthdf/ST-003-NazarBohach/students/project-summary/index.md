@@ -146,7 +146,7 @@ fm_reserved2: ""
 |-------|------|-------------|-------------|
 | ST003 | Nazar Bohach | Firmware & security | embedded C, side-channel analysis, Python tooling |
 | ST028 | Mykola Malesh | Fabrication & enclosure | hardware assembly, FabLab (3D print / laser cut) |
-| ST005 | Viktor Hutsuliak | Documentation & 7Ds *(to be confirmed in the team README)* | diagrams, course template, documentation |
+| ST005 | Viktor Hutsuliak | Documentation, 7Ds & 3D web viewer | diagrams, course template, documentation |
 
 The single source of the team list and roles is the team README (R1).
 

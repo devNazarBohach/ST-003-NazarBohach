@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # Docusaurus Guide
 
-Sekcia **Docusaurus Guide** – vyplňte obsah podľa potreby.
+Dokumentáciu píšem v Markdowne v tomto repozitári a publikuje sa cez Docusaurus zo šablóny predmetu. Kde je ktorý výstup zverejnený, je v [Publishing](../../07.Publishing/index.md). Podstránky (Intro, Formatting, Tokens, Project Guide) sú všeobecné odporúčania zo šablóny.
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)

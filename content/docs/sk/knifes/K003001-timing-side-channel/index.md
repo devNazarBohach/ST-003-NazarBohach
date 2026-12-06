@@ -72,7 +72,7 @@ locale: "sk"
 created: "2026-12-03 21:28"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-12-03 22:00"
+modified: "2026-12-03 23:40"
 
 # Stav dokumentu – default "backlog"
 status: "in-progress"
@@ -195,6 +195,8 @@ cd tools/attack && python attack.py --target tcp:127.0.0.1:5555 recover --length
 ```
 
 With a real ESP32 use `--target serial:COM3:115200` (Windows; your COM number may differ) or `--target serial:/dev/ttyUSB0:115200`. On the board you do not restart anything: press `A` (learning) or `B` (hardened) on the keypad, or send `MODE VULN` / `MODE SAFE`.
+
+**No hardware, no terminal:** try the same idea on a fictional laptop login, fully in the browser (offline, no real system touched) — [interactive demo](../../sthdf/ST-003-NazarBohach/projects/7ds/04.D4-Design/02.LaptopDemo/index.md).
 
 ## ⚡ Rýchly návod (Top)
 

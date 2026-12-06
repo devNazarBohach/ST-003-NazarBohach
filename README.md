@@ -1,3 +1,12 @@
+# ST-003 Nazar Bohach – STHDF 2026/27
+
+- **Projekt:** HackLock – vzdelávací kódový zámok s ESP32, ktorý prezradí PIN cez čas odpovede, a jeho oprava
+- **Tím:** Nazar Bohach (ST003, firmvér a bezpečnosť), Mykola Malesh (ST028), Viktor Hutsuliak (ST005)
+- **Moje výstupy:** [študentská stránka](content/docs/sk/sthdf/ST-003-NazarBohach/students/index.md) · [7Ds](content/docs/sk/sthdf/ST-003-NazarBohach/projects/7ds/index.md) · [KNIFE K003001](content/docs/sk/knifes/K003001-timing-side-channel/index.md)
+- **Tímový repozitár (kód, merania):** [shot0071/brake-password](https://github.com/shot0071/brake-password)
+
+---
+
 # STHDF class template 2026-2027
 
 Toto je šablóna repozitára pre predmet **Systémové myslenie v IT a digitálna

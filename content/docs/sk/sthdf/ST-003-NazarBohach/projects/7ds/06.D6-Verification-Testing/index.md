@@ -143,14 +143,14 @@ Each design level has its check (V-model, principle P3).
 |---|---|---|---|---|---|
 | T1 | Correct PIN `1379` | unit | `OK`, servo opens, green LED | ✅ `OK` (servo/LED only on board) | ✅ 16 Nov: `TRY 1379 → OK` (end of `recover`) |
 | T2 | Wrong PIN | unit | `NO`, red LED | ✅ | ✅ every wrong candidate in the 16 Nov run answered `NO` |
-| T3 | Too long input `137999` | unit | `NO` (length check) | ✅ `NO` | ⏳ |
+| T3 | Too long input `137999` | unit | `NO` (length check) | ✅ `NO` | not run on the board (the same length check runs in the same firmware) |
 | T4 | Learning firmware: response time by number of correct leading digits | integration | grows by about 1.5 ms per digit | ✅ medians 47 µs, 1.61, 3.16, 4.65, 6.15 ms | ✅ 16 Nov: medians 2.92, 4.07, 5.93, 7.06 ms for 0–3 digits |
 | T5 | `attack.py recover` on the learning firmware | system | recovers `1379` | ✅ 23 Nov: recovered `1379` in 601 attempts, margin ≈ 1.5 ms per digit | ✅ 16 Nov: recovered `1379` in 601 attempts, margins 1.15 / 1.86 / 1.38 ms for digits 1–3 |
 | T6 | Hardened firmware: response time by prefix | integration | flat, within noise | ✅ medians 8.15–8.22 ms, no trend | ✅ 16 Nov: medians 10.35–10.79 ms, no trend |
-| T7 | `attack.py recover` on the hardened firmware | system | fails to recover the PIN | ✅ 23 Nov: guessed `1405` → `NO`; margins 3–66 µs (noise) | ⏳ not run yet – press `B`, run `recover`, store the log |
-| T8 | Keypad entry by a human | acceptance | same behaviour as over serial | n/a | ⏳ dashboard “live keypad” mode exists (3 Dec); result not recorded yet |
-| T10 | Full match is not part of the leak | integration | with `PROBE`, 4 correct digits take about as long as 3 + `LEAK_US` | n/a | ⏳ re-measure: on 16 Nov the full match took ~39 ms in both variants because the servo moved (fixed by `PROBE`, 3 Dec) |
-| T9 | Rebuild test by someone outside the team | acceptance | kit works from the repository alone | ⏳ | ⏳ |
+| T7 | `attack.py recover` on the hardened firmware | system | fails to recover the PIN | ✅ 23 Nov: guessed `1405` → `NO`; margins 3–66 µs (noise) | ✅ Dec 2026: dashboard “Machine reveal” in hardened mode guessed a wrong PIN (`0390`) → `NO`; bars flat. Log file not stored |
+| T8 | Keypad entry by a human | acceptance | same behaviour as over serial | n/a | ✅ 6 Dec: dashboard “Live keypad”, wrong PIN → `NO`, right PIN → `OK`, same `RESULT` line as over serial |
+| T10 | Full match is not part of the leak | integration | with `PROBE`, 4 correct digits take about as long as 3 + `LEAK_US` | n/a | not re-measured. On 16 Nov the full match took ~39 ms in both variants because the servo moved; since 3 Dec the attack scans with `PROBE`, which does not move the servo |
+| T9 | Rebuild test by someone outside the team | acceptance | kit works from the repository alone | not done | not done |
 
 Emulator: T4 and T6 from the run of 7 Nov 2026 (25 samples per prefix); T1–T3, T5 and T7 re-run on 23 Nov 2026. ESP32: run of 16 Nov 2026 on `serial:COM3:115200`, 20 samples per prefix for `measure`, 15 per candidate for `recover`; data, logs and plot in team repo [`measurements/`](https://github.com/shot0071/brake-password/tree/main/measurements) with [`RESULTS.md`](https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md). The board files still need the R2 metadata (firmware commit `7f00f63`, script commit) – SSOT finding 8.
 

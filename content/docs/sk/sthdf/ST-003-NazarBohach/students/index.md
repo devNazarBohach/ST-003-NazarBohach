@@ -152,10 +152,10 @@ Projektová dokumentácia (7Ds): [projects/7ds](../projects/7ds/index.md) · Mod
 - [x] About Me vyplnené
 - [ ] Knowledge Contribution (KNIFE) publikované / referencované – návrh K003001 hotový, ID potvrdí vyučujúci
 - [ ] Project Summary schválené vyučujúcim – vyplnené, čaká na schválenie
-- [ ] Project Outcomes doplnené o odkazy (repo, video, demo) – stav k 3. 12. vyplnený (meranie na doske hotové), chýba video a fotky
-- [ ] Pitch hotový (5–7 min) – osnova hotová, slajdy chýbajú
-- [ ] Finálna prezentácia hotová (10–12 min) – osnova hotová
-- [ ] Reflexia pridaná – poznámky priebežne v D7, text na konci semestra
+- [x] Project Outcomes doplnené o odkazy (repo, demo) – namiesto videa živá ukážka na prezentácii
+- [x] Pitch hotový (5–7 min) – slajdy v 3D prezentácii tímu
+- [x] Finálna prezentácia hotová (10–12 min) – slajdy v 3D prezentácii tímu
+- [x] Reflexia pridaná
 
 ## Navigácia
 - [↩️ Späť](../index.md)

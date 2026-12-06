@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why timing leaks matter — a fictional laptop login (simulation)</title>
+<style>
+  /* Offline, single-file, no CDN, no network requests. System font stack only. */
+  :root{
+    --bg:#f4f5f8; --panel:#ffffff; --panel-2:#eef0f5; --border:#d7dbe4;
+    --text:#1b1f2a; --muted:#5a6273;
+    --accent:#2b6cb0; --accent-ink:#ffffff;
+    --good:#1f8a4c; --bad:#c53030; --warn:#b7791f;
+    --bar-bg:#e2e5ee; --bar-fill:#2b6cb0; --bar-winner:#1f8a4c;
+    --focus:#2b6cb0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161c; --panel:#1d2029; --panel-2:#242834; --border:#343a4a;
+      --text:#eef0f6; --muted:#a3abc0;
+      --accent:#5fa8ff; --accent-ink:#06101f;
+      --good:#3ddc84; --bad:#ff6b6b; --warn:#ffcf5c;
+      --bar-bg:#2a2f3d; --bar-fill:#5fa8ff; --bar-winner:#3ddc84;
+      --focus:#5fa8ff;
+    }
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:16px; line-height:1.5;
+  }
+  a{ color:var(--accent); }
+  :focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+
+  /* ---- permanent honesty banner ---- */
+  #honestyBanner{
+    background:#7a1f1f; color:#fff; padding:10px 16px; text-align:center;
+    font-size:0.95rem; font-weight:600; position:sticky; top:0; z-index:50;
+  }
+  #honestyBanner strong{ font-weight:800; }
+
+  main{ max-width:1100px; margin:0 auto; padding:20px 24px 80px; }
+  h1{ font-size:1.9rem; margin:8px 0 4px; }
+  h2{ font-size:1.3rem; margin:0 0 10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .subtitle{ color:var(--muted); margin:0 0 20px; }
+  .panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:18px 22px; margin-bottom:22px;
+  }
+  .fine{ color:var(--muted); font-size:0.9rem; }
+  .pill{
+    display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;
+  }
+  .pill.ok{ background:rgba(31,138,76,0.15); color:var(--good); }
+  .pill.bad{ background:rgba(197,48,48,0.15); color:var(--bad); }
+
+  /* ---- fictional device chrome (neutral, no real-OS look-alike) ---- */
+  #laptopFrame{
+    background:linear-gradient(180deg,#3a3f4e,#262a35); border-radius:18px; padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  }
+  #laptopScreen{
+    background:var(--panel-2); border-radius:10px; padding:20px; min-height:140px;
+    border:1px solid #11131a;
+  }
+  #laptopScreen .brand{ font-weight:800; letter-spacing:0.08em; color:var(--muted); font-size:0.8rem; text-transform:uppercase; }
+  #laptopScreen .login-title{ font-size:1.3rem; font-weight:700; margin:6px 0 14px; }
+
+  /* ---- controls ---- */
+  .row{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{ color:var(--muted); font-size:0.9rem; }
+  input[type=text]{
+    background:var(--panel-2); border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:9px 12px; font-size:1.05rem; font-family:"Courier New", monospace;
+    width:220px; letter-spacing:0.08em;
+  }
+  input[type=range]{ width:200px; }
+  button{
+    background:var(--accent); color:var(--accent-ink); border:none; border-radius:10px;
+    padding:11px 20px; font-size:1rem; font-weight:700; cursor:pointer;
+  }
+  button.secondary{ background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+  button:disabled{ opacity:0.5; cursor:not-allowed; }
+  .mode-choice{ display:flex; gap:18px; flex-wrap:wrap; }
+  .mode-choice label{
+    display:flex; gap:10px; align-items:flex-start; background:var(--panel-2); border:1px solid var(--border);
+    border-radius:12px; padding:12px 16px; cursor:pointer; max-width:360px;
+  }
+  .mode-choice input{ margin-top:4px; }
+  .mode-choice .mtitle{ font-weight:700; }
+  .mode-choice .mdesc{ color:var(--muted); font-size:0.88rem; }
+
+  #statusLine{ margin-top:12px; min-height:1.4em; font-weight:600; }
+  #statusLine[data-kind="error"]{ color:var(--bad); }
+  #statusLine[data-kind="success"]{ color:var(--good); }
+
+  /* ---- code reveal boxes ---- */
+  #codeBoxes{ display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
+  .code-box{
+    width:48px; height:60px; background:var(--panel-2); border:2px solid var(--border); border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800;
+    font-family:"Courier New", monospace; color:var(--muted);
+  }
+  .code-box.revealed{ color:var(--accent); border-color:var(--accent); }
+
+  /* ---- candidate bar grid ---- */
+  #posLabel{ font-weight:700; margin:4px 0 10px; }
+  #barsGrid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:8px;
+  }
+  .bar-row{
+    background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:7px 9px;
+  }
+  .bar-row.winner{ border-color:var(--bar-winner); box-shadow:0 0 0 2px var(--bar-winner) inset; }
+  .bar-row .ch{ font-family:"Courier New", monospace; font-weight:800; font-size:0.95rem; }
+  .bar-row .track{ height:9px; background:var(--bar-bg); border-radius:5px; margin-top:5px; overflow:hidden; }
+  .bar-row .fill{ height:100%; width:0%; background:var(--bar-fill); }
+  .bar-row.winner .fill{ background:var(--bar-winner); }
+  .bar-row .val{ color:var(--muted); font-size:0.75rem; margin-top:3px; }
+
+  /* ---- counters ---- */
+  .counters{ display:flex; gap:24px; flex-wrap:wrap; }
+  .counter-card{ background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:14px 18px; min-width:220px; }
+  .counter-card .label{ color:var(--muted); font-size:0.85rem; }
+  .counter-card .value{ font-size:1.6rem; font-weight:800; font-family:"Courier New", monospace; }
+  .counter-card .value small{ font-size:0.95rem; font-weight:600; color:var(--muted); }
+
+  table{ border-collapse:collapse; width:100%; }
+  th,td{ border:1px solid var(--border); padding:6px 10px; text-align:right; font-size:0.92rem; }
+  th:first-child, td:first-child{ text-align:left; }
+  thead th{ background:var(--panel-2); }
+
+  svg#loopSvg{ width:100%; max-width:640px; height:auto; display:block; margin:0 auto; }
+  svg#loopSvg text{ fill:var(--text); font-size:13px; font-family:inherit; }
+  svg#loopSvg .node{ fill:var(--panel-2); stroke:var(--border); }
+  svg#loopSvg .arrow{ stroke:var(--accent); stroke-width:2.5; fill:none; marker-end:url(#arrowHead); }
+
+  footer{ color:var(--muted); font-size:0.85rem; text-align:center; margin-top:10px; }
+
+  @media (max-width: 640px){
+    #barsGrid{ grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+  <div id="honestyBanner" role="note">
+    <strong>Simulation.</strong> No real system is attacked. Modern laptops use constant-time checks,
+    attempt limits and hardware-backed secure storage, so this exact attack does not work on them.
+  </div>
+
+  <main>
+    <h1>Why timing leaks matter — a fictional laptop login</h1>
+    <p class="subtitle">
+      An interactive illustration for the HackLock project (ESP32 keypad lock, timing side channel).
+      The device below, <strong>&ldquo;Laptop X&rdquo;</strong>, is invented for this page — it is not a
+      real product, and nothing here sends data anywhere or touches a real network or device.
+    </p>
+
+    <section class="panel">
+      <h2>1. Set a password on &ldquo;Laptop X&rdquo;</h2>
+      <div id="laptopFrame">
+        <div id="laptopScreen">
+          <div class="brand">LAPTOP X &middot; fictional device</div>
+          <div class="login-title">Sign in</div>
+          <div class="row">
+            <div class="field">
+              <label for="pwInput">Password (4&ndash;8 chars, a&ndash;z / 0&ndash;9)</label>
+              <input id="pwInput" type="text" maxlength="8" autocomplete="off" spellcheck="false"
+                     placeholder="e.g. hack42" value="hack42">
+            </div>
+            <button id="setPwBtn">Set password</button>
+          </div>
+          <p class="fine" id="pwNote">Kept only in this page's memory while the tab is open. Never
+            sent anywhere, never written to disk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Choose how the login checks the password</h2>
+      <div class="mode-choice" role="radiogroup" aria-label="PIN check mode">
+        <label>
+          <input type="radio" name="mode" value="naive" checked>
+          <span>
+            <span class="mtitle">Naive check (early exit)</span><br>
+            <span class="mdesc">Compares one character at a time and stops at the first wrong one.
+              Functionally correct — but a correct character costs a little extra time.</span>
+          </span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="constant">
+          <span>
+            <span class="mtitle">Constant-time check</span><br>
+            <span class="mdesc">Always compares every character, never stops early, and pads the
+              whole answer to the same fixed duration. Nothing about the input changes the timing.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Run the timing attack</h2>
+      <p class="fine">
+        The attack never looks at the password itself — only at how long each login attempt takes.
+        For each character position it tries every candidate (<code>0&ndash;9</code>, <code>a&ndash;z</code>,
+        36 in total), takes the <strong>median</strong> of several simulated response times per candidate
+        (outliers happen on real USB/OS links, and the median shrugs them off &mdash; same reason
+        <code>tools/attack/attack.py</code> in the HackLock repo uses the median, not the mean), and keeps
+        the slowest candidate as that position's character.
+      </p>
+      <div class="row">
+        <button id="startBtn">Start attack</button>
+        <button id="pauseBtn" class="secondary" disabled>Pause</button>
+        <button id="stepBtn" class="secondary" disabled>Step</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+        <div class="field">
+          <label for="speedInput">Speed (ms between candidates)</label>
+          <input id="speedInput" type="range" min="40" max="800" step="20" value="220">
+        </div>
+      </div>
+      <div id="statusLine" role="status" aria-live="polite">Set a password above, then press Start attack.</div>
+
+      <div id="codeBoxes" aria-label="Recovered password, one box per position"></div>
+
+      <div id="posLabel"></div>
+      <div id="barsGrid" aria-label="Median response time per candidate character"></div>
+    </section>
+
+    <section class="panel">
+      <h2>4. How many attempts did it take?</h2>
+      <div class="counters">
+        <div class="counter-card">
+          <div class="label">Attempts used by the timing attack</div>
+          <div class="value" id="attemptsUsed">0</div>
+        </div>
+        <div class="counter-card">
+          <div class="label">Full brute force would need</div>
+          <div class="value" id="bruteForce">&mdash;</div>
+        </div>
+      </div>
+      <p class="fine" id="ratioLine"></p>
+    </section>
+
+    <section class="panel">
+      <h2>5. Measured on our real lock</h2>
+      <p class="fine">
+        This demo's simulated numbers (per-character cost, noise, fixed padded duration) keep the same
+        proportions found on the real HackLock ESP32 board — see
+        <a href="https://github.com/shot0071/brake-password/blob/main/measurements/RESULTS.md" target="_blank" rel="noreferrer noopener">measurements/RESULTS.md</a>
+        in the team repository. Median response time, by number of correct leading digits:
+      </p>
+      <table>
+        <thead><tr><th>Correct leading digits</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+        <tbody>
+          <tr><td>Learning firmware (naive)</td><td>2 921 &micro;s</td><td>4 066 &micro;s</td><td>5 928 &micro;s</td><td>7 062 &micro;s</td></tr>
+          <tr><td>Hardened firmware (constant-time)</td><td>10 788 &micro;s</td><td>10 793 &micro;s</td><td>10 377 &micro;s</td><td>10 345 &micro;s</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">
+        Naive: a clean staircase, about 1.1&ndash;1.9&nbsp;ms per extra correct digit. Hardened: flat
+        within &approx;450&nbsp;&micro;s &mdash; ordinary jitter, no signal. This page's simulated jitter
+        is set to roughly that same jitter-to-step ratio (about 30%), so the naive bars rise clearly above
+        the noise and the constant-time bars stay inside it, just like the real board.
+      </p>
+      <p>
+        Project repository:
+        <a href="https://github.com/shot0071/brake-password" target="_blank" rel="noreferrer noopener">github.com/shot0071/brake-password</a>
+        &middot; live 3D attack viewer on the <code>gh-pages</code> branch.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>6. Why it snowballs</h2>
+      <p class="fine">
+        A timing leak is a reinforcing loop: a longer response time leaks one more correct character,
+        which the attacker now knows for certain, which makes the <em>next</em> character measurable too
+        &mdash; and the loop repeats. That is why the search collapses from <code>36&#8319;</code>
+        (brute force) to about <code>36&middot;n</code> (timing attack), not by luck but by structure.
+        Turning the per-character delay down only slows the loop; only removing the dependency between
+        secret and timing (the constant-time fix) breaks it.
+      </p>
+      <svg id="loopSvg" viewBox="0 0 640 300" role="img" aria-label="Reinforcing loop diagram: response time leads to information leaked, to known characters, to the next character becoming measurable, and back to response time">
+        <defs>
+          <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"></path>
+          </marker>
+        </defs>
+        <rect class="node" x="40"  y="20"  width="170" height="60" rx="10"></rect>
+        <text x="125" y="46" text-anchor="middle">Response time</text>
+        <text x="125" y="64" text-anchor="middle" font-size="11">varies with input</text>
+
+        <rect class="node" x="430" y="20"  width="170" height="60" rx="10"></rect>
+        <text x="515" y="46" text-anchor="middle">Information</text>
+        <text x="515" y="64" text-anchor="middle" font-size="11">leaked to attacker</text>
+
+        <rect class="node" x="430" y="210" width="170" height="60" rx="10"></rect>
+        <text x="515" y="236" text-anchor="middle">Characters</text>
+        <text x="515" y="254" text-anchor="middle" font-size="11">known for certain</text>
+
+        <rect class="node" x="40"  y="210" width="170" height="60" rx="10"></rect>
+        <text x="125" y="236" text-anchor="middle">Next character</text>
+        <text x="125" y="254" text-anchor="middle" font-size="11">becomes measurable</text>
+
+        <path class="arrow" d="M210,50 C300,50 340,50 428,50"></path>
+        <path class="arrow" d="M515,82 C515,130 515,160 515,208"></path>
+        <path class="arrow" d="M428,240 C340,240 300,240 212,240"></path>
+        <path class="arrow" d="M125,208 C125,160 125,130 125,82"></path>
+
+        <circle cx="320" cy="150" r="22" fill="none" stroke="var(--accent)" stroke-width="2.5"></circle>
+        <text x="320" y="155" text-anchor="middle" font-weight="800">R</text>
+      </svg>
+    </section>
+
+    <footer>
+      This page is an educational illustration built for the HackLock course project. It does not target,
+      scan or attack any real device, account or network.
+    </footer>
+  </main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- simulated timing model -------------------------------------------
+  // Same proportions as the real board (measurements/RESULTS.md) and the
+  // team repo's gh-pages 3D viewer (js/timing.js): a small per-character
+  // cost on the naive check, a fixed padded duration on the constant-time
+  // check, and jitter whose size relative to the per-character cost matches
+  // what was actually measured (~30%). Numbers are illustrative milliseconds,
+  // not a reproduction of real device timing -- nothing here is measured from
+  // an actual comparison; every value is drawn with Math.random().
+  const CHARS = "0123456789abcdefghijklmnopqrstuvwxyz".split("");
+  const BASE_MS = 2.9;        // round trip, matches the real board's prefix-0 median (2921 us)
+  const DELTA_MS = 1.5;       // naive: extra cost per correct leading char (matches LEAK_US = 1500 us)
+  const CONST_MS = 10.5;      // constant-time: fixed total duration (matches the ~10.3-10.8 ms measured)
+  const JITTER_SD_MS = 0.45;  // ~30% of DELTA_MS, matching the real board's hardened-mode spread
+  const SPIKE_P = 0.02, SPIKE_MEAN_MS = 3.0;   // rare USB/OS scheduling delay, as in the team's model
+  const SAMPLES = 9;          // samples per candidate; median of these decides the winner
+
+  function gauss(){
+    let u = 0, v = 0;
+    while (!u) u = Math.random();
+    while (!v) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function oneSample(mode, k){
+    let t = mode === "naive" ? (BASE_MS + DELTA_MS * k) : CONST_MS;
+    t += gauss() * JITTER_SD_MS;
+    if (Math.random() < SPIKE_P) t += -Math.log(1 - Math.random()) * SPIKE_MEAN_MS;
+    return Math.max(0.3, t);
+  }
+  function median(xs){
+    const s = xs.slice().sort((a, b) => a - b);
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function wordsForNumber(n){
+    const units = [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"], [1e3, "thousand"]];
+    for (const [val, name] of units){
+      if (n >= val) return (n / val).toFixed(1) + " " + name;
+    }
+    return n.toLocaleString();
+  }
+
+  // ---- DOM refs -----------------------------------------------------------
+  const el = {
+    pwInput: document.getElementById("pwInput"),
+    setPwBtn: document.getElementById("setPwBtn"),
+    pwNote: document.getElementById("pwNote"),
+    startBtn: document.getElementById("startBtn"),
+    pauseBtn: document.getElementById("pauseBtn"),
+    stepBtn: document.getElementById("stepBtn"),
+    resetBtn: document.getElementById("resetBtn"),
+    speedInput: document.getElementById("speedInput"),
+    status: document.getElementById("statusLine"),
+    codeBoxes: document.getElementById("codeBoxes"),
+    posLabel: document.getElementById("posLabel"),
+    barsGrid: document.getElementById("barsGrid"),
+    attemptsUsed: document.getElementById("attemptsUsed"),
+    bruteForce: document.getElementById("bruteForce"),
+    ratioLine: document.getElementById("ratioLine"),
+  };
+  const modeRadios = document.querySelectorAll('input[name="mode"]');
+
+  // ---- password state -------------------------------------------------
+  let secret = el.pwInput.value.toLowerCase();
+
+  function validatePassword(v){
+    return /^[a-z0-9]{4,8}$/.test(v);
+  }
+  function setPassword(){
+    const v = el.pwInput.value.toLowerCase();
+    if (!validatePassword(v)){
+      el.pwNote.textContent = "Must be 4-8 characters, a-z or 0-9 only.";
+      el.pwNote.style.color = "var(--bad)";
+      return;
+    }
+    secret = v;
+    el.pwNote.textContent = "Password set (" + v.length + " chars). Kept only in this page's memory.";
+    el.pwNote.style.color = "var(--muted)";
+    resetAttack();
+  }
+  el.setPwBtn.addEventListener("click", setPassword);
+
+  function currentMode(){
+    for (const r of modeRadios) if (r.checked) return r.value;
+    return "naive";
+  }
+  modeRadios.forEach(r => r.addEventListener("change", resetAttack));
+
+  // ---- attack state -----------------------------------------------------
+  let running = false, paused = false, finished = false;
+  let position = 0, candidateIdx = 0;
+  let guess = "";
+  let timer = null;
+
+  function bruteForceCount(n){ return Math.pow(36, n); }
+
+  function buildCodeBoxes(n){
+    el.codeBoxes.innerHTML = "";
+    for (let i = 0; i < n; i++){
+      const box = document.createElement("div");
+      box.className = "code-box";
+      box.textContent = "_";
+      el.codeBoxes.appendChild(box);
+    }
+  }
+  function buildBarsGrid(){
+    el.barsGrid.innerHTML = "";
+    barEls.length = 0;
+    for (const c of CHARS){
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML =
+        '<div class="ch">' + c + '</div>' +
+        '<div class="track"><div class="fill"></div></div>' +
+        '<div class="val">&nbsp;</div>';
+      el.barsGrid.appendChild(row);
+      barEls.push({ root: row, fill: row.querySelector(".fill"), val: row.querySelector(".val") });
+    }
+  }
+  let barEls = [];
+  let barScaleMs = 6;
+
+  function setStatus(text, kind){
+    el.status.textContent = text;
+    if (kind) el.status.setAttribute("data-kind", kind); else el.status.removeAttribute("data-kind");
+  }
+
+  function updateCounters(){
+    const n = secret.length;
+    const used = position * CHARS.length + candidateIdx;
+    el.attemptsUsed.textContent = used.toLocaleString();
+    const bf = bruteForceCount(n);
+    el.bruteForce.innerHTML = "36<sup>" + n + "</sup> = " + bf.toLocaleString() +
+      " <small>(&asymp; " + wordsForNumber(bf) + ")</small>";
+    if (used > 0){
+      const factor = bf / used;
+      el.ratioLine.textContent = "So far, " + factor.toLocaleString(undefined, {maximumFractionDigits: 0}) +
+        "x fewer attempts than brute force would need.";
+    } else {
+      el.ratioLine.textContent = "";
+    }
+  }
+
+  function resetAttack(){
+    clearTimer();
+    running = false; paused = false; finished = false;
+    position = 0; candidateIdx = 0; guess = "";
+    buildCodeBoxes(secret.length || 4);
+    buildBarsGrid();
+    barScaleMs = 6;
+    el.posLabel.textContent = "";
+    el.startBtn.disabled = false;
+    el.pauseBtn.disabled = true;
+    el.pauseBtn.textContent = "Pause";
+    el.stepBtn.disabled = true;
+    updateCounters();
+    setStatus(validatePassword(secret)
+      ? "Ready. Press Start attack."
+      : "Set a valid password above, then press Start attack.");
+  }
+
+  function clearTimer(){ if (timer){ clearTimeout(timer); timer = null; } }
+
+  function startAttack(){
+    if (!validatePassword(secret)){ setStatus("Set a valid password first.", "error"); return; }
+    running = true; paused = false; finished = false;
+    el.startBtn.disabled = true;
+    el.pauseBtn.disabled = false;
+    el.stepBtn.disabled = false;
+    setStatus("Running on the " + (currentMode() === "naive" ? "NAIVE" : "CONSTANT-TIME") + " check ...");
+    el.posLabel.textContent = "Position " + (position + 1) + " of " + secret.length;
+    scheduleNext();
+  }
+  el.startBtn.addEventListener("click", startAttack);
+
+  el.pauseBtn.addEventListener("click", () => {
+    if (!running || finished) return;
+    paused = !paused;
+    el.pauseBtn.textContent = paused ? "Resume" : "Pause";
+    clearTimer();
+    if (!paused) scheduleNext();
+  });
+
+  el.stepBtn.addEventListener("click", () => {
+    if (!running || finished) return;
+    clearTimer();
+    paused = true;
+    el.pauseBtn.textContent = "Resume";
+    measureOneCandidate();
+  });
+
+  el.resetBtn.addEventListener("click", resetAttack);
+
+  function scheduleNext(){
+    if (!running || paused || finished) return;
+    const speed = parseInt(el.speedInput.value, 10) || 220;
+    timer = setTimeout(() => { measureOneCandidate(); scheduleNext(); }, speed);
+  }
+
+  let positionScores = [];   // [{idx, c, med}]
+
+  function measureOneCandidate(){
+    if (candidateIdx === 0) positionScores = [];
+    const mode = currentMode();
+    const c = CHARS[candidateIdx];
+    // k = number of correct leading characters this exact attempt causes the
+    // naive check to walk past before it can tell right from wrong: every
+    // already-known correct character, plus this one if it also matches.
+    const matchesHere = (c === secret[position]) ? 1 : 0;
+    const k = position + matchesHere;
+    const samples = Array.from({ length: SAMPLES }, () => oneSample(mode, k));
+    const med = median(samples);
+    positionScores.push({ idx: candidateIdx, c, med });
+
+    if (med > barScaleMs) barScaleMs = med * 1.15;
+    const b = barEls[candidateIdx];
+    b.fill.style.width = Math.min(100, (med / barScaleMs) * 100) + "%";
+    b.val.textContent = med.toFixed(2) + " ms";
+
+    candidateIdx++;
+    updateCounters();
+
+    if (candidateIdx >= CHARS.length){
+      finishPosition();
+    }
+  }
+
+  function finishPosition(){
+    let best = positionScores[0];
+    for (const s of positionScores) if (s.med > best.med) best = s;
+    barEls[best.idx].root.classList.add("winner");
+    guess += best.c;
+
+    const boxes = el.codeBoxes.children;
+    boxes[position].textContent = best.c;
+    boxes[position].classList.add("revealed");
+
+    position++;
+    candidateIdx = 0;
+
+    if (position >= secret.length){
+      finishAttack();
+      return;
+    }
+    el.posLabel.textContent = "Position " + (position + 1) + " of " + secret.length;
+    buildBarsGrid();
+  }
+
+  function finishAttack(){
+    clearTimer();
+    running = false; finished = true;
+    el.pauseBtn.disabled = true;
+    el.stepBtn.disabled = true;
+    const mode = currentMode();
+    const success = guess === secret;
+    if (success){
+      setStatus("PASSWORD CRACKED: \"" + guess + "\" (timing alone revealed it).", "success");
+    } else if (mode === "constant"){
+      setStatus("Attack FAILED. Guessed \"" + guess + "\", real password is different. " +
+        "The constant-time check pads every answer to the same duration, so there was no " +
+        "signal to follow -- each \"winner\" above was just noise.", "error");
+    } else {
+      setStatus("Attack finished with the wrong guess (\"" + guess + "\") -- try more samples per " +
+        "candidate, or re-run; noise occasionally beats the signal.", "error");
+    }
+  }
+
+  // ---- init ---------------------------------------------------------------
+  resetAttack();
+})();
+</script>
+</body>
+</html>

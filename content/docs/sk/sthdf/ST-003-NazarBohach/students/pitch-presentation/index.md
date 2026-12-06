@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # 🎤 Pitch Presentation
 
-*Osnova pitchu (5–7 min). Slajdy: (odkaz doplniť).*
+*Osnova pitchu (5–7 min). Slajdy: 3D prezentácia v tímovom repozitári, [tools/web3d/site](https://github.com/shot0071/brake-password/tree/feature/template/tools/web3d/site) (spustenie: `python -m http.server -d tools/web3d/site 8000`, potom `http://localhost:8000/#/talk`).*
 
 ## 1. Problém
 One early `return` in a PIN or password check leaks the secret through timing. It is invisible in the code and students usually never see it happen.
@@ -154,7 +154,7 @@ Hypothesis: open-source kit + paid workshops / ready-made kits for schools and s
 ## 5. Tím
 - Nazar Bohach (ST003) – firmware & security
 - Mykola Malesh (ST028) – fabrication & enclosure
-- Viktor Hutsuliak (ST005) – documentation & 7Ds *(to be confirmed)*
+- Viktor Hutsuliak (ST005) – documentation, 7Ds, diagrams & 3D web viewer
 
 ## 6. Call to action
 Feedback on the demo scenario; FabLab time for the enclosure; classmates to try the rebuild test.

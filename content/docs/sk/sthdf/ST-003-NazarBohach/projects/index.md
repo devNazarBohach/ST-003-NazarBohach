@@ -143,6 +143,8 @@ V tejto sekcii nájdeš všetky projektové výstupy pre STHDF.
 - [Q12 – Hodnotová os](./q12/index.md)
 - [SDLC – Technická dokumentácia](./sdlc/index.md)
 
+> Projekt HackLock je dokumentovaný v **7Ds**. Sekcie Q12 a SDLC sú súčasťou šablóny a v tomto projekte sa nevyužívajú.
+
 ---
 
 ## ℹ️ Poznámka

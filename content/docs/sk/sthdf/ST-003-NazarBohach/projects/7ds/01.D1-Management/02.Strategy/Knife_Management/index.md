@@ -135,7 +135,11 @@ fm_reserved2: ""
 
 # Knife Management
 
-Sekcia **Knife Management** – vyplňte obsah podľa potreby.
+Ako pracujem so znalosťami vo forme KNIFE:
+
+- **Môj príspevok:** [K003001 – Timing side channel](../../../../../../../knifes/K003001-timing-side-channel/index.md) – ako zmerať a opraviť únik času pri porovnaní PIN.
+- **Použité KNIFE:** K000103 (CAA), K000106 (SSOT/TSSOT), K000107 (taxonómia), K000108 (QRM) – ich použitie je v [Principles](../../04.Decisions/01.Principles/index.md).
+- **Pravidlo:** číslo alebo tvrdenie v KNIFE musí mať zdroj v tímovom repozitári (meranie, kód), inak ho nepoužijem.
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../../index.md)

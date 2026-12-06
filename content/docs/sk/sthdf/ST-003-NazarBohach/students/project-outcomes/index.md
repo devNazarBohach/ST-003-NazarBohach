@@ -140,7 +140,8 @@ fm_reserved2: ""
 ## 🔖 Stav projektu
 - **Works:** both variants on the **real ESP32** (switch at runtime, keys `A`/`B`); the attack tool recovered the PIN `1379` from timing alone in 601 attempts (16 Nov), the hardened variant answers in a flat ~10.4–10.8 ms; emulator; offline presentation dashboard (machine reveal, live keypad, human vs machine); enrollment of a PIN chosen by the audience; EA model with causal loops and before/after diagrams.
 - **Also (team, branch `feature/template`):** team 7Ds/SDLC pages with EA diagrams, breadboard photo, OpenSCAD enclosure, 3D web viewer with a simulated attack.
-- **Not yet:** printed enclosure; `feature/template` merged into `main`; hardened `recover` on the board (T7); measurement metadata (R2); rebuild test; demo video.
+- **Presentation:** slides (pitch and full talk) in the team 3D web viewer, see [Pitch](../pitch-presentation/index.md).
+- **Not yet:** `feature/template` merged into `main`; measurement metadata (R2); rebuild test by someone outside the team.
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
 1. **Business požiadavky** – scope and success criteria: team repo `docs/scope.md`; [Goals](../../projects/7ds/01.D1-Management/01.Goals-Expectation/index.md)
@@ -156,7 +157,7 @@ fm_reserved2: ""
 - Repository: [shot0071/brake-password](https://github.com/shot0071/brake-password) (to be renamed `PRJ-711-HackLock`)
 - Simulation: [Wokwi](https://wokwi.com/projects/476424977323738113)
 - Board results and plot: team repo [`measurements/`](https://github.com/shot0071/brake-password/tree/main/measurements)
-- Demo video: *(link – TODO)*
+- Demo: shown live at the presentation on the real board (attack in mode `A` finds the PIN, in mode `B` it fails), instead of a recorded video
 - Photo of the breadboard stand: team repo, branch `feature/template`, `sdlc/04-Implementation/img/breadboard.jpg`
 
 ## 🧭 Porovnanie s Project Summary
