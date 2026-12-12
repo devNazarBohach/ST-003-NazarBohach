@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # 🎬 Final Presentation
 
-*Osnova (10–12 min). Slajdy: 3D prezentácia tímu, celá verzia (15 slajdov), odkaz a spustenie na stránke [Pitch](../pitch-presentation/index.md). Demo naživo na skutočnej doske.*
+*Osnova (10–12 min). Slajdy: 3D prezentácia tímu, celá verzia (18 slajdov), prezentované v decembri 2026, odkaz a spustenie na stránke [Pitch](../pitch-presentation/index.md). Demo naživo na skutočnej doske.*
 
 ## 🔖 Stav projektu
 - See [Project Outcomes](../project-outcomes/index.md) (single source of the current status).
@@ -164,13 +164,15 @@ fm_reserved2: ""
 
 | Min | Slides | Part |
 |---|---|---|
-| 0:00–0:50 | 1–2 | title, team, plan |
-| 0:50–4:20 | 3–6 | two wrong PINs with different times, where the PIN is checked, byte-by-byte compare, the fix |
-| 4:20–5:50 | 7–8 | the same bug in real systems (Xbox 360, Keyczar, OpenID) and related attacks |
-| 5:50–8:50 | 9–11 | HackLock live: the box, correct and wrong PIN, attack in mode `A` finds the PIN, in mode `B` it fails |
-| 8:50–10:10 | 12–13 | measured on the real board, honest limits |
-| 10:10–10:55 | 14–15 | team, what next, sources |
-| 11–12 | – | Q&A |
+| 0:00–0:30 | 1 | title, team |
+| 0:30–2:30 | 2–4 | business: who HackLock is for, why, how it reaches classrooms |
+| 2:30–2:50 | 5 | plan |
+| 2:50–6:20 | 6–9 | two wrong PINs with different times, where the PIN is checked, byte-by-byte compare, the fix |
+| 6:20–7:50 | 10–11 | the same bug in real systems (Xbox 360, Keyczar, OpenID) and related attacks |
+| 7:50–10:50 | 12–14 | HackLock live: the box, correct and wrong PIN, attack in mode `A` finds the PIN, in mode `B` it fails |
+| 10:50–12:10 | 15–16 | measured on the real board, honest limits |
+| 12:10–12:55 | 17–18 | team, sources |
+| after | – | Q&A |
 
 ## Navigácia
 - [↩️ Späť](../index.md)

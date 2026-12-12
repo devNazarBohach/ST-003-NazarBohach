@@ -135,13 +135,13 @@ fm_reserved2: ""
 
 # 📦 Project Outcomes
 
-*Priebežný stav k 3. 12. 2026 – doplní sa po finálnej prezentácii.*
+*Stav po finálnej prezentácii (december 2026).*
 
 ## 🔖 Stav projektu
 - **Works:** both variants on the **real ESP32** (switch at runtime, keys `A`/`B`); the attack tool recovered the PIN `1379` from timing alone in 601 attempts (16 Nov), the hardened variant answers in a flat ~10.4–10.8 ms; emulator; offline presentation dashboard (machine reveal, live keypad, human vs machine); enrollment of a PIN chosen by the audience; EA model with causal loops and before/after diagrams.
-- **Also (team, branch `feature/template`):** team 7Ds/SDLC pages with EA diagrams, breadboard photo, OpenSCAD enclosure, 3D web viewer with a simulated attack.
-- **Presentation:** slides (pitch and full talk) in the team 3D web viewer, see [Pitch](../pitch-presentation/index.md).
-- **Not yet:** `feature/template` merged into `main`; measurement metadata (R2); rebuild test by someone outside the team.
+- **Also (team, merged into `main` through PR #1):** team 7Ds/SDLC pages with EA diagrams, breadboard photo, OpenSCAD enclosure, 3D web viewer with a simulated attack.
+- **Presentation:** presented in December 2026; slides (pitch and full talk, with three business slides added through PR #2) in the team 3D web viewer, see [Pitch](../pitch-presentation/index.md).
+- **Not yet:** measurement metadata (R2); rebuild test by someone outside the team.
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
 1. **Business požiadavky** – scope and success criteria: team repo `docs/scope.md`; [Goals](../../projects/7ds/01.D1-Management/01.Goals-Expectation/index.md)
